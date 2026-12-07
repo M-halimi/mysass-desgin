@@ -30,3 +30,10 @@
 - Compared current official documentation and pricing for Cloudflare Browser Run and Browserbase; recorded evidence and limitations in `docs/phases/phase-1-browser-provider-comparison.md`.
 - Verified Task 1.2 as desk research only. No provider was selected and no capture fidelity, latency, timeout, cost, privacy contract, or SSRF behavior was claimed as tested.
 - Started Task 1.3, the isolated provider-independent browser PoC. No vendor credentials, paid services, or Laravel application code were added.
+
+## 2026-12-07 - Phase 1 Task 1.3 local harness checkpoint
+
+- Added a provider-neutral request/result contract, capture coordinator, and fixture-only adapter under `tools/browser-poc/`.
+- The local harness makes no browser or network requests and clearly rejects fixture results that claim to contain a real screenshot. It does not satisfy the live capture requirement.
+- Seven Node.js contract tests passed with `node --test --test-isolation=none tools/browser-poc/test/*.test.mjs`; syntax checks, fixture demo, and `git diff --check` passed.
+- Marked Tasks 1.3-1.8 BLOCKED because provider credentials and an enforceable/testable DNS/IP egress boundary are unavailable. No live captures or SSRF tests were performed.

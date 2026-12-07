@@ -3,7 +3,7 @@
 ## Current checkpoint
 
 - Phase 1, Tasks 1.1 and 1.2: verified (Task 1.2 is documentation research only).
-- Current task: 1.3, implement the isolated provider-independent browser PoC.
+- Current task: Task 1.3 is blocked after the local fixture-only contract harness was added; it is not a live browser PoC.
 - Baseline commit: `50a8a5890ef06e03686253cb662e4cf5503062ba`; tag: `phase-0-baseline`; branch: `phase/1-browser-provider-poc`.
 - Phase 0 architecture docs exist at repository root.
 - No app code or external service has been added.
@@ -11,7 +11,7 @@
 
 ## Next action
 
-Build the isolated browser PoC without binding it to a provider. Do not call a live provider unless credentials and any required paid-service approval are available. Follow the Task 1.2 comparison report for documented provider controls and open security questions.
+Resume by obtaining an approved provider credential and demonstrating a safe egress-control path for private/reserved destinations, DNS rebinding, redirects, and subresources. Then implement a live adapter behind the existing provider-neutral contract and continue Tasks 1.4-1.8. Do not treat fixture output as capture evidence.
 
 ## Constraints
 

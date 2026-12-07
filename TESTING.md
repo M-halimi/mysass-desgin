@@ -5,6 +5,7 @@ No application code exists yet. This file defines evidence required by implement
 ## Phase 1 browser proof of concept
 
 - Compare candidates using dated official provider documentation. Label each finding as documented, locally verified, or externally verified; documentation does not count as a live capture or SSRF test.
+- The isolated contract harness can be checked with `node --test --test-isolation=none tools/browser-poc/test/*.test.mjs`; fixture output is not browser evidence.
 - Use controlled local fixtures for redirects, redirect loops, private-address targets, DNS changes, blocked subresources, and resource-heavy pages.
 - Use only authorized public pages for external capture. Record the exact URL, time, viewport, provider, provider request ID, duration, limits, and result digest.
 - Capture desktop and mobile screenshots and compare output repeatability.
