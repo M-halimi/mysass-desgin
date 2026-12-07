@@ -42,4 +42,3 @@ For an approved implementation phase, follow the user's engineering brief: run t
 - Do not activate paid services or push commits remotely without explicit approval. Document a rollback for every significant change.
 - Explain progress and technical decisions to the user in Moroccan Darija. Keep source code and project documentation in English.
 - For requested modifications, report affected phase/task, files/modules, necessity, database impact, breakage risks, security/performance consequences, effort, regression checks, and rollback before major changes.
-

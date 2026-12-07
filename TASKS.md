@@ -4,7 +4,7 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, FAILED, VERIFIED, APPROVED. A task 
 
 ## Phase 1 - Browser provider feasibility
 
-- [ ] 1.1 Review architecture and establish Git baseline — BLOCKED
+- [x] 1.1 Review architecture and establish Git baseline — VERIFIED
 - [ ] 1.2 Compare browser-provider candidates — NOT_STARTED
 - [ ] 1.3 Implement isolated provider-independent browser PoC — NOT_STARTED
 - [ ] 1.4 Verify real desktop and mobile screenshot capture — NOT_STARTED

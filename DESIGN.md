@@ -73,4 +73,3 @@ Design Studio previews support default, hover, active, focus, disabled, loading,
 - Never label illustrative product screenshots as a real audit. Every public demo is visibly marked as a sample.
 - Empty states explain the next available action. Dashboard figures come from persisted records.
 - Keep long page content and large measurement payloads out of Livewire component state; paginate and lazy-load.
-

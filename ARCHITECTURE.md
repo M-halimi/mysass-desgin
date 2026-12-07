@@ -157,4 +157,3 @@ The browser provider is a high-risk architecture gate. Start with a narrow feasi
 The initial product uses deterministic color, typography, spacing, responsive, and basic accessibility rules. It clearly labels inferred component classes, excludes authenticated/private pages, and reports incomplete measurements. Design DNA derives from the same captured evidence. AI Fix is advisory and is implemented only after the evidence pipeline is stable.
 
 The first marketplace contains original administrator-published products only. Live payments, multi-vendor publishing, complete accessibility certification, automated code changes to third-party sites, and full visual-regression scheduling are later work.
-

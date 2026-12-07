@@ -1,0 +1,5 @@
+# Normalize detected text files to LF across checkout platforms.
+* text=auto eol=lf
+# Keep native Windows command scripts usable in cmd.exe.
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -29,4 +29,3 @@ Approve Phase 1 before building authentication, marketplace, or studio modules. 
 - Preserve versioned audit findings and design system releases.
 - Keep payment, browser, AI, and storage integrations behind provider boundaries.
 - If a phase fails its exit condition, document the failure and adjust the plan before depending on it.
-

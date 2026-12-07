@@ -6,7 +6,9 @@ FORMIQ is planned as a design intelligence SaaS for inspecting public websites, 
 
 ## Project status
 
-This workspace was empty when Phase 0 inspection began. It has no Laravel application, Git repository, dependency manifests, or deployment credentials. These files describe the proposed product and implementation plan; no application features have been implemented.
+Phase 0 is recorded in Git at baseline commit `50a8a58` (`phase-0-baseline`). The active branch is `phase/1-browser-provider-poc`. Phase 1 is approved; later phases still require explicit approval.
+
+Phase 1 is assessing browser-provider feasibility. Task 1.1, repository and Git baseline setup, is verified. No Laravel application, browser proof of concept, provider integration, or live scan has been implemented. This repository currently contains project planning and governance documentation only.
 
 ## Phase 0 documents
 
@@ -23,4 +25,4 @@ This workspace was empty when Phase 0 inspection began. It has no Laravel applic
 - [Testing plan](TESTING.md)
 - [Known issues](KNOWN_ISSUES.md)
 
-The next recommended work is the scanner-provider feasibility proof of concept in ROADMAP.md. Implementation requires approval of a specific phase.
+The next approved work is Task 1.2, comparing browser-provider candidates as listed in [TASKS.md](TASKS.md). No paid service or external credential has been approved.

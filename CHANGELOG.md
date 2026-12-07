@@ -17,3 +17,10 @@
 - No paid provider or external service was activated.
 - Secret scan found no matching credential values in workspace files. Git initialization succeeded, but ownership protection prevented staging/commit/tag/branch creation; see KNOWN_ISSUES.md.
 
+## 2026-12-07 - Phase 1 Task 1.1 baseline recovery
+
+- Verified baseline commit `50a8a5890ef06e03686253cb662e4cf5503062ba`, tag `phase-0-baseline`, and branch `phase/1-browser-provider-poc`.
+- Updated README.md to describe the current documentation-only repository and approved Phase 1 boundary.
+- Added repository-wide LF text normalization in `.gitattributes` and removed existing extra blank lines at EOF reported by `git show --check`.
+- Recorded that the Windows terminal helper issue is resolved after the diagnostic commands completed with exit code 0.
+- Updated project status, task tracker, known issues, and Phase 1 handover. No global Git settings, paid services, external credentials, or application code were changed.
