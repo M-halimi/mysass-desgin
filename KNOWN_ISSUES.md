@@ -5,6 +5,7 @@
 - No Laravel application, browser PoC, dependency manifest, or automated verification code exists.
 - Browser provider selection is pending capability, egress-security, privacy, and cost evaluation.
 - No browser API credentials or provider infrastructure have been approved or supplied.
+- Live capture, real desktop/mobile evidence, timeout and cost measurements, and provider-side SSRF tests remain unverified because no provider account or credentials are available. Public documentation alone does not establish a safe DNS/IP egress boundary for either candidate.
 - Exact Hostinger plan capabilities remain unverified; this is outside Phase 1's capture PoC unless needed for a candidate comparison.
 
 ## Closed

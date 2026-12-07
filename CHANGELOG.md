@@ -24,3 +24,9 @@
 - Added repository-wide LF text normalization in `.gitattributes` and removed existing extra blank lines at EOF reported by `git show --check`.
 - Recorded that the Windows terminal helper issue is resolved after the diagnostic commands completed with exit code 0.
 - Updated project status, task tracker, known issues, and Phase 1 handover. No global Git settings, paid services, external credentials, or application code were changed.
+
+## 2026-12-07 - Phase 1 Task 1.2 provider comparison
+
+- Compared current official documentation and pricing for Cloudflare Browser Run and Browserbase; recorded evidence and limitations in `docs/phases/phase-1-browser-provider-comparison.md`.
+- Verified Task 1.2 as desk research only. No provider was selected and no capture fidelity, latency, timeout, cost, privacy contract, or SSRF behavior was claimed as tested.
+- Started Task 1.3, the isolated provider-independent browser PoC. No vendor credentials, paid services, or Laravel application code were added.

@@ -5,8 +5,8 @@ Statuses: NOT_STARTED, IN_PROGRESS, BLOCKED, FAILED, VERIFIED, APPROVED. A task 
 ## Phase 1 - Browser provider feasibility
 
 - [x] 1.1 Review architecture and establish Git baseline — VERIFIED
-- [ ] 1.2 Compare browser-provider candidates — NOT_STARTED
-- [ ] 1.3 Implement isolated provider-independent browser PoC — NOT_STARTED
+- [x] 1.2 Compare browser-provider candidates — VERIFIED
+- [ ] 1.3 Implement isolated provider-independent browser PoC — IN_PROGRESS
 - [ ] 1.4 Verify real desktop and mobile screenshot capture — NOT_STARTED
 - [ ] 1.5 Verify DOM and computed CSS extraction — NOT_STARTED
 - [ ] 1.6 Verify SSRF protections for navigation, redirects, DNS rebinding, and subresources — NOT_STARTED

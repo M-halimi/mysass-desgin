@@ -2,7 +2,8 @@
 
 ## Current checkpoint
 
-- Phase 1, Task 1.1: verified; baseline identity, terminal access, `.gitattributes`, EOF whitespace cleanup, and documentation checks passed.
+- Phase 1, Tasks 1.1 and 1.2: verified (Task 1.2 is documentation research only).
+- Current task: 1.3, implement the isolated provider-independent browser PoC.
 - Baseline commit: `50a8a5890ef06e03686253cb662e4cf5503062ba`; tag: `phase-0-baseline`; branch: `phase/1-browser-provider-poc`.
 - Phase 0 architecture docs exist at repository root.
 - No app code or external service has been added.
@@ -10,7 +11,7 @@
 
 ## Next action
 
-Begin Task 1.2 by comparing the documented managed browser-provider candidates. Keep the comparison evidence-based and make no vendor selection or paid API call without the required evidence and approval.
+Build the isolated browser PoC without binding it to a provider. Do not call a live provider unless credentials and any required paid-service approval are available. Follow the Task 1.2 comparison report for documented provider controls and open security questions.
 
 ## Constraints
 
