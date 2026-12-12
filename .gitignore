@@ -13,6 +13,7 @@
 /storage/framework/views/
 /storage/logs/
 /public/storage
+/database/*.sqlite
 
 # JavaScript dependencies and compiled assets
 /node_modules/

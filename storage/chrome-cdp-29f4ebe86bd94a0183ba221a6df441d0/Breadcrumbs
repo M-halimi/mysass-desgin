@@ -1,0 +1,36 @@
+0:01:14 Tab2 StartNav137 #typed
+0:01:14 Tab2 FinishNav137
+0:01:15 Tab2 StartNav138 #renderer-script #auto_subframe
+0:01:15 Tab2 StartNav139 #renderer-script #auto_subframe
+0:01:15 Tab2 StartNav140 #renderer-script #auto_subframe
+0:01:15 Tab2 StartNav141 #renderer-script #auto_subframe
+0:01:15 Tab2 StartNav142 #renderer-script #auto_subframe
+0:01:15 Tab2 StartNav143 #renderer-script #auto_subframe
+0:01:15 Tab2 StartNav144 #renderer-script #auto_subframe
+0:01:15 Tab2 StartNav145 #renderer-script #auto_subframe
+0:01:15 Tab2 FinishNav138
+0:01:15 Tab2 PageLoad
+0:01:15 Tab2 FinishNav139
+0:01:15 Tab2 PageLoad
+0:01:15 Tab2 FinishNav140
+0:01:15 Tab2 PageLoad
+0:01:15 Tab2 FinishNav141
+0:01:15 Tab2 PageLoad
+0:01:15 Tab2 FinishNav142
+0:01:15 Tab2 PageLoad
+0:01:15 Tab2 FinishNav143
+0:01:15 Tab2 PageLoad
+0:01:15 Tab2 FinishNav144
+0:01:15 Tab2 PageLoad
+0:01:15 Tab2 FinishNav145
+0:01:15 Tab2 PageLoad
+0:01:15 Tab2 PageLoad
+0:01:15 Tab2 StartNav146 #typed
+0:01:15 Tab2 FinishNav146
+0:01:15 Tab2 PageLoad
+0:01:15 Tab2 StartNav147 #typed
+0:01:15 Widget Closed: TranslateBubbleView
+0:01:15 Tab2 FinishNav147
+0:01:15 Tab2 PageLoad
+0:01:16 Tab1 RenderProcessGone
+0:01:16 Browser1 Closed 2 tabs

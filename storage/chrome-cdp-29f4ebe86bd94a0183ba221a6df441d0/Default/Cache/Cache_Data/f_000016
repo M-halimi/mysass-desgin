@@ -1,0 +1,2873 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+    <head>
+        <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark">
+
+<title>
+    Component library - FORMIQ
+</title>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<script>
+    try {
+        const theme = localStorage.getItem('formiq.theme');
+        const locale = localStorage.getItem('formiq.locale');
+
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+        if (theme === 'light') document.documentElement.classList.remove('dark');
+        if (locale === 'ar' || locale === 'en' || locale === 'fr') {
+            document.documentElement.lang = locale;
+            document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+        }
+    } catch {
+        // Use the server-rendered language and default light theme when storage is blocked.
+    }
+</script>
+
+<script type="module" src="http://[::1]:5173/@vite/client" data-navigate-track="reload"></script><link rel="stylesheet" href="http://[::1]:5173/resources/css/app.css" data-navigate-track="reload" /><script type="module" src="http://[::1]:5173/resources/js/app.js" data-navigate-track="reload"></script>    <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak="x-cloak"],[x-cloak=""] {display: none !important;}[wire\:cloak="wire:cloak"],[wire\:cloak=""] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+    <body class="min-h-screen bg-canvas text-ink">
+        <a class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-dialog focus:rounded-control focus:bg-surface focus:px-4 focus:py-2" href="#main-content">Skip to content</a>
+
+        <div class="app-frame" data-app-frame>
+            <aside class="app-sidebar" aria-label="Primary navigation" data-i18n-aria="primaryNavigation">
+                <div class="mb-5 flex items-center justify-between gap-2">
+                    <a class="app-brand app-brand--sidebar" href="http://127.0.0.1:8117/__internal/app-preview" aria-label="FORMIQ home">
+    <span class="app-brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-current size-5" aria-hidden="true">
+    <path d="M5 4.5h14v4H9v3.25h8v4H9v3.75H5z" fill="currentColor" />
+    <circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" />
+</svg>
+</span>
+    <span class="app-brand-word">FORMIQ</span>
+</a>
+                    <button type="button" class="app-sidebar-toggle" data-sidebar-toggle data-i18n-aria="collapseSidebar" aria-label="Collapse sidebar" aria-pressed="false" title="Collapse sidebar">
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />
+</svg>
+                    </button>
+                </div>
+
+                <div class="mb-4">
+                    <div x-data="{ open: false }" @keydown.escape.window="open = false; $refs.trigger?.focus()" class="relative inline-flex text-start">
+    <button x-ref="trigger" type="button" class="ui-button ui-button--secondary ui-button--md" @click="open = ! open; if (open) $nextTick(() => $refs.menu.querySelector('[role=menuitem]:not(:disabled)')?.focus())" :aria-expanded="open.toString()" aria-haspopup="menu" >
+        <span class="flex w-full items-center gap-3 text-start">
+                                <span class="workspace-monogram" aria-hidden="true">F</span>
+                                <span class="workspace-copy grid min-w-0 flex-1 gap-0.5">
+                                    <span class="truncate text-small font-semibold" data-i18n="workspaceName">FORMIQ workspace</span>
+                                    <span class="text-caption text-ink-subtle" data-i18n="workspacePreview">Workspace preview</span>
+                                </span>
+                                <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon workspace-copy text-ink-subtle"
+>
+        <path d="m6 9 6 6 6-6" />
+</svg>
+                            </span>
+    </button>
+
+    <div x-ref="menu" x-cloak x-show="open" x-transition.origin.top @click.outside="open = false" @keydown.escape.stop="open = false; $refs.trigger.focus()" class="ui-menu" role="menu">
+        <div class="p-3 text-start">
+                            <p class="m-0 text-small font-semibold" data-i18n="workspaceSelection">Workspace selection</p>
+                            <p class="mb-0 mt-1 text-caption text-ink-muted" data-i18n="workspaceManagementPreview">Workspace management is not part of this foundation.</p>
+                        </div>
+    </div>
+</div>
+                </div>
+
+                <nav class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto" aria-label="Workspace sections" data-i18n-aria="workspaceSections">
+                                            <details class="app-nav-group"  open >
+    <summary class="nav-group-heading cursor-pointer list-none rounded-control py-1.5 hover:text-ink focus-visible:outline-offset-2">
+        <span  data-i18n="workspace" >Workspace</span>
+    </summary>
+    <div class="app-nav-list">
+                                    <a class="app-nav-link" href="http://127.0.0.1:8117/__internal/app-preview" aria-label="Overview" title="Overview"  data-nav-label-key="overview"  >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="overview" >Overview</span>
+                                    </a>
+                        </div>
+    </details>
+                                            <details class="app-nav-group"  open >
+    <summary class="nav-group-heading cursor-pointer list-none rounded-control py-1.5 hover:text-ink focus-visible:outline-offset-2">
+        <span  data-i18n="designSystem" >Design system</span>
+    </summary>
+    <div class="app-nav-list">
+                                    <a class="app-nav-link" href="http://127.0.0.1:8117/__internal/components" aria-label="Component library" title="Component library"  data-nav-label-key="componentLibrary"   aria-current="page" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M12 5v16" />
+  <path d="M16 13h2" />
+  <path d="M16 9h2" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+  <path d="M6 13h2" />
+  <path d="M6 9h2" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="componentLibrary" >Component library</span>
+                                            <span class="nav-status-label ms-auto"><span class="ui-badge ui-badge--accent">
+        <span data-i18n="localOnly">Local reference</span>
+</span>
+</span>
+                                    </a>
+                        </div>
+    </details>
+                                            <details class="app-nav-group"  open >
+    <summary class="nav-group-heading cursor-pointer list-none rounded-control py-1.5 hover:text-ink focus-visible:outline-offset-2">
+        <span  data-i18n="accountNavigation" >Account</span>
+    </summary>
+    <div class="app-nav-list">
+                                    <a class="app-nav-link" href="http://127.0.0.1:8117/settings/profile" aria-label="Settings" title="Settings"  data-nav-label-key="settings"  >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="settings" >Settings</span>
+                                    </a>
+                        </div>
+    </details>
+                                            <details class="app-nav-group" >
+    <summary class="nav-group-heading cursor-pointer list-none rounded-control py-1.5 hover:text-ink focus-visible:outline-offset-2">
+        <span  data-i18n="upcoming" >Upcoming features</span>
+    </summary>
+    <div class="app-nav-list">
+                                    <button type="button" class="app-nav-link" aria-label="Projects" title="Projects"  data-nav-label-key="projects"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
+  <path d="M8 10v4" />
+  <path d="M12 10v2" />
+  <path d="M16 10v6" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="projects" >Projects</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Website Auditor" title="Website Auditor"  data-nav-label-key="websiteAuditor"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="1" />
+  <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="websiteAuditor" >Website Auditor</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Design DNA" title="Design DNA"  data-nav-label-key="designDna"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+  <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+  <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+  <path d="M2 12a10 10 0 0 1 18-6" />
+  <path d="M2 16h.01" />
+  <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+  <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+  <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+  <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="designDna" >Design DNA</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Compliance" title="Compliance"  data-nav-label-key="compliance"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="compliance" >Compliance</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Visual Monitoring" title="Visual Monitoring"  data-nav-label-key="visualMonitoring"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="m9 10 2 2 4-4" />
+  <rect width="20" height="14" x="2" y="3" rx="2" />
+  <path d="M12 17v4" />
+  <path d="M8 21h8" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="visualMonitoring" >Visual Monitoring</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Design System Studio" title="Design System Studio"  data-nav-label-key="designSystemStudio"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" />
+  <path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="designSystemStudio" >Design System Studio</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Component Lab" title="Component Lab"  data-nav-label-key="componentLab"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+  <path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="componentLab" >Component Lab</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="My Design Systems" title="My Design Systems"  data-nav-label-key="myDesignSystems"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="myDesignSystems" >My Design Systems</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Marketplace" title="Marketplace"  data-nav-label-key="marketplace"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />
+  <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />
+  <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="marketplace" >Marketplace</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="AI Fix Studio" title="AI Fix Studio"  data-nav-label-key="aiFixStudio"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="aiFixStudio" >AI Fix Studio</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="AI Exports" title="AI Exports"  data-nav-label-key="aiExports"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="aiExports" >AI Exports</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Reports" title="Reports"  data-nav-label-key="reports"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="reports" >Reports</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Team" title="Team"  data-nav-label-key="team"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="team" >Team</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Billing" title="Billing"  data-nav-label-key="billing"  aria-disabled="true"  aria-describedby="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <rect width="20" height="14" x="2" y="5" rx="2" />
+  <line x1="2" x2="22" y1="10" y2="10" />
+  <path d="M6 14h2" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="billing" >Billing</span>
+                </button>
+                        </div>
+            <span class="sr-only" id="availability-5dc02c4e-22e2-4578-ab31-ad6933caab68" data-i18n="comingSoonNote">Planned feature, not available in this foundation.</span>
+    </details>
+                                    </nav>
+
+                <div class="sidebar-footer-copy mt-4 border-t border-line pt-3 text-caption text-ink-subtle">
+                    <span class="inline-flex items-center gap-2"><span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span> Design system foundation</span>
+                </div>
+            </aside>
+
+            <div class="app-workspace">
+                <header class="app-topbar">
+                        <div >
+    <span class="contents" data-dialog-open="mobile-navigation">
+        <button type="button" class="ui-icon-button app-mobile-nav" aria-label="Open navigation" data-i18n-aria="openNavigation">
+                                <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+                            </button>
+    </span>
+
+    <dialog class="ui-dialog ui-dialog--drawer" id="mobile-navigation" data-backdrop-close aria-labelledby="mobile-navigation-title">
+        <div class="ui-dialog-panel">
+            <header class="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
+                <div class="grid gap-1">
+                    <h2 class="m-0 text-lead font-semibold" id="mobile-navigation-title"  data-i18n="mobileNavigationTitle" >FORMIQ navigation</h2>
+                                    </div>
+                <form method="dialog">
+                    <button type="submit" class="ui-icon-button" aria-label="Close panel" data-i18n-aria="closePanel">
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+                    </button>
+                </form>
+            </header>
+            <div class="p-5"><div class="mb-5"><a class="app-brand" href="http://127.0.0.1:8117/__internal/app-preview" aria-label="FORMIQ home">
+    <span class="app-brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-current size-5" aria-hidden="true">
+    <path d="M5 4.5h14v4H9v3.25h8v4H9v3.75H5z" fill="currentColor" />
+    <circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" />
+</svg>
+</span>
+    <span class="app-brand-word">FORMIQ</span>
+</a>
+</div>
+                        <nav aria-label="Mobile workspace sections" data-i18n-aria="mobileSections">
+                                                            <details class="app-nav-group"  open >
+    <summary class="nav-group-heading cursor-pointer list-none rounded-control py-1.5 hover:text-ink focus-visible:outline-offset-2">
+        <span  data-i18n="workspace" >Workspace</span>
+    </summary>
+    <div class="app-nav-list">
+                                    <a class="app-nav-link" href="http://127.0.0.1:8117/__internal/app-preview" aria-label="Overview" title="Overview"  data-nav-label-key="overview"  >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="overview" >Overview</span>
+                                    </a>
+                        </div>
+    </details>
+                                                            <details class="app-nav-group"  open >
+    <summary class="nav-group-heading cursor-pointer list-none rounded-control py-1.5 hover:text-ink focus-visible:outline-offset-2">
+        <span  data-i18n="designSystem" >Design system</span>
+    </summary>
+    <div class="app-nav-list">
+                                    <a class="app-nav-link" href="http://127.0.0.1:8117/__internal/components" aria-label="Component library" title="Component library"  data-nav-label-key="componentLibrary"   aria-current="page" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M12 5v16" />
+  <path d="M16 13h2" />
+  <path d="M16 9h2" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+  <path d="M6 13h2" />
+  <path d="M6 9h2" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="componentLibrary" >Component library</span>
+                                            <span class="nav-status-label ms-auto"><span class="ui-badge ui-badge--accent">
+        <span data-i18n="localOnly">Local reference</span>
+</span>
+</span>
+                                    </a>
+                        </div>
+    </details>
+                                                            <details class="app-nav-group"  open >
+    <summary class="nav-group-heading cursor-pointer list-none rounded-control py-1.5 hover:text-ink focus-visible:outline-offset-2">
+        <span  data-i18n="accountNavigation" >Account</span>
+    </summary>
+    <div class="app-nav-list">
+                                    <a class="app-nav-link" href="http://127.0.0.1:8117/settings/profile" aria-label="Settings" title="Settings"  data-nav-label-key="settings"  >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="settings" >Settings</span>
+                                    </a>
+                        </div>
+    </details>
+                                                            <details class="app-nav-group" >
+    <summary class="nav-group-heading cursor-pointer list-none rounded-control py-1.5 hover:text-ink focus-visible:outline-offset-2">
+        <span  data-i18n="upcoming" >Upcoming features</span>
+    </summary>
+    <div class="app-nav-list">
+                                    <button type="button" class="app-nav-link" aria-label="Projects" title="Projects"  data-nav-label-key="projects"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
+  <path d="M8 10v4" />
+  <path d="M12 10v2" />
+  <path d="M16 10v6" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="projects" >Projects</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Website Auditor" title="Website Auditor"  data-nav-label-key="websiteAuditor"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="1" />
+  <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="websiteAuditor" >Website Auditor</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Design DNA" title="Design DNA"  data-nav-label-key="designDna"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+  <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+  <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+  <path d="M2 12a10 10 0 0 1 18-6" />
+  <path d="M2 16h.01" />
+  <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+  <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+  <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+  <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="designDna" >Design DNA</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Compliance" title="Compliance"  data-nav-label-key="compliance"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="compliance" >Compliance</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Visual Monitoring" title="Visual Monitoring"  data-nav-label-key="visualMonitoring"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="m9 10 2 2 4-4" />
+  <rect width="20" height="14" x="2" y="3" rx="2" />
+  <path d="M12 17v4" />
+  <path d="M8 21h8" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="visualMonitoring" >Visual Monitoring</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Design System Studio" title="Design System Studio"  data-nav-label-key="designSystemStudio"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" />
+  <path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="designSystemStudio" >Design System Studio</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Component Lab" title="Component Lab"  data-nav-label-key="componentLab"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+  <path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="componentLab" >Component Lab</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="My Design Systems" title="My Design Systems"  data-nav-label-key="myDesignSystems"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="myDesignSystems" >My Design Systems</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Marketplace" title="Marketplace"  data-nav-label-key="marketplace"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />
+  <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />
+  <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="marketplace" >Marketplace</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="AI Fix Studio" title="AI Fix Studio"  data-nav-label-key="aiFixStudio"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="aiFixStudio" >AI Fix Studio</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="AI Exports" title="AI Exports"  data-nav-label-key="aiExports"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="aiExports" >AI Exports</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Reports" title="Reports"  data-nav-label-key="reports"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="reports" >Reports</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Team" title="Team"  data-nav-label-key="team"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="team" >Team</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Billing" title="Billing"  data-nav-label-key="billing"  aria-disabled="true"  aria-describedby="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <rect width="20" height="14" x="2" y="5" rx="2" />
+  <line x1="2" x2="22" y1="10" y2="10" />
+  <path d="M6 14h2" />
+</svg>
+                    <span class="sidebar-collapsed-label"  data-i18n="billing" >Billing</span>
+                </button>
+                        </div>
+            <span class="sr-only" id="availability-e2b8f779-085f-4ad9-9a13-fdd30e8e0774" data-i18n="comingSoonNote">Planned feature, not available in this foundation.</span>
+    </details>
+                                                    </nav></div>
+                    </div>
+    </dialog>
+</div>
+
+                    <button type="button" class="topbar-search" data-command-open aria-haspopup="dialog" aria-label="Search or jump to commands" data-i18n-aria="search">
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+                        <span class="topbar-search-label" data-i18n="search">Search or jump to…</span>
+                        <kbd class="topbar-search-shortcut ms-auto rounded-sm border border-line px-1.5 py-0.5 text-caption">Ctrl K</kbd>
+                    </button>
+
+                    <span class="topbar-spacer"></span>
+
+                    <button type="button" class="ui-icon-button" data-theme-toggle data-i18n-aria="switchTheme" aria-label="Switch color theme" title="Switch color theme">
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon dark:hidden"
+>
+        <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon hidden dark:block"
+>
+        <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+                    </button>
+                    <div x-data="{ open: false }" @keydown.escape.window="open = false; $refs.trigger?.focus()" class="relative inline-flex text-end app-locale" data-locale-menu="data-locale-menu">
+    <button x-ref="trigger" type="button" class="ui-button ui-button--secondary ui-button--md" @click="open = ! open; if (open) $nextTick(() => $refs.menu.querySelector('[role=menuitem]:not(:disabled)')?.focus())" :aria-expanded="open.toString()" aria-haspopup="menu"  aria-label="Switch interface language" >
+        <span class="inline-flex items-center gap-1.5"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="m5 8 6 6" />
+  <path d="m4 14 6-6 2-3" />
+  <path d="M2 5h12" />
+  <path d="M7 2h1" />
+  <path d="m22 22-5-10-5 10" />
+  <path d="M14 18h6" />
+</svg>
+<span class="sr-only" data-locale-current>EN</span></span>
+    </button>
+
+    <div x-ref="menu" x-cloak x-show="open" x-transition.origin.top @click.outside="open = false" @keydown.escape.stop="open = false; $refs.trigger.focus()" class="ui-menu" role="menu">
+        <button type="button" class="ui-menu-item" role="menuitem" data-locale-choice="en" lang="en" dir="ltr" x-on:click="open = false; $refs.trigger.focus()">English</button>
+                        <button type="button" class="ui-menu-item" role="menuitem" data-locale-choice="fr" lang="fr" dir="ltr" x-on:click="open = false; $refs.trigger.focus()">Français</button>
+                        <button type="button" class="ui-menu-item" role="menuitem" data-locale-choice="ar" lang="ar" dir="rtl" x-on:click="open = false; $refs.trigger.focus()">العربية</button>
+    </div>
+</div>
+                    <button type="button" class="ui-icon-button" disabled data-i18n-aria="notifications" aria-label="Notifications are not available yet" title="Notifications are not available yet">
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg>
+                    </button>
+
+                    <div x-data="{ open: false }" @keydown.escape.window="open = false; $refs.trigger?.focus()" class="relative inline-flex text-end app-user-menu">
+    <button x-ref="trigger" type="button" class="ui-button ui-button--secondary ui-button--md" @click="open = ! open; if (open) $nextTick(() => $refs.menu.querySelector('[role=menuitem]:not(:disabled)')?.focus())" :aria-expanded="open.toString()" aria-haspopup="menu"  aria-label="User menu" >
+        <span class="flex items-center gap-2">
+                                                                    <span class="inline-grid shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-surface-muted font-semibold text-ink size-8 text-caption" role="img" aria-label="FORMIQ preview">
+            <span aria-hidden="true">F</span>
+    </span>
+                                                                <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-user-menu-chevron text-ink-subtle"
+>
+        <path d="m6 9 6 6 6-6" />
+</svg>
+                            </span>
+    </button>
+
+    <div x-ref="menu" x-cloak x-show="open" x-transition.origin.top @click.outside="open = false" @keydown.escape.stop="open = false; $refs.trigger.focus()" class="ui-menu" role="menu">
+        <div class="p-3 text-start">
+                                                            <p class="m-0 text-small font-semibold">Local preview</p>
+                                <p class="mb-2 mt-0.5 text-caption text-ink-muted">Authentication is provided by the Laravel starter kit.</p>
+                                <a class="ui-menu-item" role="menuitem" href="http://127.0.0.1:8117/login"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</svg>
+ Sign in</a>
+                                                    </div>
+    </div>
+</div>
+                </header>
+
+                <main class="app-main" id="main-content">
+                    <div class="grid grid-cols-1 min-w-0 gap-7" lang="en" dir="ltr">
+        <nav aria-label="Breadcrumb">
+    <ol class="m-0 flex flex-wrap items-center gap-2 p-0 text-small text-ink-muted">
+                    <li class="inline-flex items-center gap-2">
+                                                    <span   data-i18n="workspace" >Workspace</span>
+                            </li>
+                    <li class="inline-flex items-center gap-2">
+                                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="m9 18 6-6-6-6" />
+</svg>
+                                                    <span  aria-current="page" class="font-medium text-ink"  >Component library</span>
+                            </li>
+            </ol>
+</nav>
+
+        <header class="app-page-header">
+            <div>
+                <p class="app-section-label" data-i18n="internalReference">FORMIQ / Internal reference</p>
+                <h1 class="app-page-title mt-2">Component library</h1>
+                <p class="app-page-intro">A local reference for shared tokens, component variants, interaction states, and writing directions. No product data is shown here.</p>
+            </div>
+            <span class="ui-badge ui-badge--info">
+        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M12 5v16" />
+  <path d="M16 13h2" />
+  <path d="M16 9h2" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+  <path d="M6 13h2" />
+  <path d="M6 9h2" />
+</svg>
+ <span data-i18n="localDevelopmentOnly">Local development only</span>
+</span>
+        </header>
+
+        <div class="showcase-layout">
+            <nav class="showcase-toc" aria-label="Component reference sections">
+                <h2 data-i18n="pageContents">On this page</h2>
+                <a href="#colors" data-i18n="foundationsSection">Foundations and color</a>
+                <a href="#typography" data-i18n="typographySection">Typography</a>
+                <a href="#layout-tokens" data-i18n="layoutSection">Spacing and layout</a>
+                <a href="#buttons" data-i18n="buttonsSection">Buttons</a>
+                <a href="#forms" data-i18n="formsSection">Forms</a>
+                <a href="#feedback" data-i18n="feedbackSection">Feedback</a>
+                <a href="#shell" data-i18n="navigationSection">Navigation</a>
+                <a href="#data-display" data-i18n="dataSection">Data display</a>
+                <a href="#overlays" data-i18n="overlaysSection">Overlays</a>
+                <a href="#tabs" data-i18n="interactionsSection">Interaction states</a>
+                <a href="#directions" data-i18n="directionsSection">Writing directions</a>
+            </nav>
+            <div class="showcase-content">
+                <header class="showcase-intro">
+                    <div><h2>FORMIQ component reference</h2><p>Foundations, component anatomy, interactive states, and copyable Blade examples. Every preview is local and contains no product data.</p></div>
+                    <span class="ui-badge ui-badge--accent">Version 0.1 · Foundation</span>
+                </header>
+
+        <section id="colors" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Color tokens</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Semantic names adapt to the selected theme. Accent is reserved for primary actions and small points of emphasis.</p>
+            </div>
+            <div class="showcase-grid showcase-grid--three">
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-canvas"></span>
+                        <span>Canvas <code>--color-canvas</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-surface"></span>
+                        <span>Surface <code>--color-surface</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-surface-raised"></span>
+                        <span>Raised surface <code>--color-surface-raised</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-surface-muted"></span>
+                        <span>Muted surface <code>--color-surface-muted</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-ink"></span>
+                        <span>Primary text <code>--color-ink</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-ink-muted"></span>
+                        <span>Secondary text <code>--color-ink-muted</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-line"></span>
+                        <span>Border <code>--color-line</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-accent"></span>
+                        <span>Accent <code>--color-accent</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-success-soft"></span>
+                        <span>Success <code>--color-success-soft</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-warning-soft"></span>
+                        <span>Warning <code>--color-warning-soft</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-danger-soft"></span>
+                        <span>Danger <code>--color-danger-soft</code></span>
+                    </div>
+                                    <div class="showcase-token">
+                        <span class="showcase-swatch bg-info-soft"></span>
+                        <span>Information <code>--color-info-soft</code></span>
+                    </div>
+                            </div>
+            <div class="mt-4 grid grid-cols-1 gap-4 tablet:grid-cols-2">
+                <div class="ui-card grid gap-3 p-4">
+                    <h3 class="m-0 text-small font-semibold">Semantic feedback</h3>
+                    <div class="ui-alert ui-alert--success" role="status" >
+    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon mt-0.5 shrink-0 text-success"
+>
+        <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+    <div class="grid gap-1">
+                    <p class="m-0 font-semibold" >Ready</p>
+                <div class="text-small text-ink-muted"><span >The selected action completed.</span></div>
+    </div>
+</div>
+                    <div class="ui-alert ui-alert--warning" role="status" >
+    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon mt-0.5 shrink-0 text-warning"
+>
+        <circle cx="12" cy="12" r="10" />
+  <line x1="12" x2="12" y1="8" y2="12" />
+  <line x1="12" x2="12.01" y1="16" y2="16" />
+</svg>
+    <div class="grid gap-1">
+                    <p class="m-0 font-semibold" >Needs review</p>
+                <div class="text-small text-ink-muted"><span >Some information may be incomplete.</span></div>
+    </div>
+</div>
+                </div>
+                <div class="dark ui-card grid gap-3 bg-canvas p-4 text-ink">
+                    <h3 class="m-0 text-small font-semibold">Dark surface preview</h3>
+                    <p class="m-0 text-small text-ink-muted">The same semantic tokens resolve against a dark palette.</p>
+                    <button
+    type="button"
+            class="ui-button ui-button--primary ui-button--md"
+>
+            <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+    
+    Primary action
+
+    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="typography" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Typography</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Self-hosted Noto Sans families support Latin and Arabic glyphs. Body copy uses a readable line height; code and URLs stay left-to-right.</p>
+            </div>
+            <section class="ui-card">
+    <div class="grid gap-0 divide-y divide-line">
+                    <div class="flex flex-wrap items-baseline justify-between gap-3 p-4"><span class="text-caption text-ink-muted">Display / 40 px</span><span class="text-display font-semibold tracking-tight">Design intelligence</span></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-3 p-4"><span class="text-caption text-ink-muted">Title / 24 px</span><span class="text-title font-semibold">Component systems</span></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-3 p-4"><span class="text-caption text-ink-muted">Lead / 18 px</span><span class="text-lead">Build with clarity and evidence.</span></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-3 p-4"><span class="text-caption text-ink-muted">Body / 15 px</span><span class="text-body">Shared language for product teams.</span></div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-3 p-4"><span class="text-caption text-ink-muted">Caption / 12 px</span><span class="text-caption">Last updated · just now</span></div>
+                </div>
+</section>
+            <div class="showcase-grid mt-4">
+                <div class="ui-card p-5" lang="ar" dir="rtl">
+                    <p class="mb-2 mt-0 text-caption text-ink-subtle">Arabic / RTL</p>
+                    <p class="m-0 font-arabic text-lead font-semibold">ابنِ نظام تصميم واضحًا وقابلًا للقياس.</p>
+                    <p class="mb-0 mt-2 font-arabic text-small text-ink-muted">واجهة عربية من اليمين إلى اليسار مع قراءة طبيعية للأرقام.</p>
+                </div>
+                <div class="ui-card p-5" lang="en" dir="ltr">
+                    <p class="mb-2 mt-0 text-caption text-ink-subtle">Latin / LTR</p>
+                    <p class="m-0 text-lead font-semibold">Design systems with measured intent.</p>
+                    <p class="mb-0 mt-2 text-small text-ink-muted">A neutral, technical interface with short and useful feedback.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="layout-tokens" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Spacing, layout, radius, and elevation</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">A compact 4 px spacing rhythm, task-focused workspace proportions, restrained corner radii, and quiet surfaces.</p>
+            </div>
+            <div class="showcase-grid">
+                <section class="ui-card p-4">
+    <h3 class="mb-4 mt-0 text-small font-semibold">Spacing scale</h3>
+                    <div class="grid gap-3">
+                                                    <div class="flex items-center gap-3 text-caption text-ink-muted"><code class="w-8">1</code><span class="h-2 rounded-pill bg-accent w-1"></span><span>4 px</span></div>
+                                                    <div class="flex items-center gap-3 text-caption text-ink-muted"><code class="w-8">2</code><span class="h-2 rounded-pill bg-accent w-2"></span><span>8 px</span></div>
+                                                    <div class="flex items-center gap-3 text-caption text-ink-muted"><code class="w-8">3</code><span class="h-2 rounded-pill bg-accent w-3"></span><span>12 px</span></div>
+                                                    <div class="flex items-center gap-3 text-caption text-ink-muted"><code class="w-8">4</code><span class="h-2 rounded-pill bg-accent w-4"></span><span>16 px</span></div>
+                                                    <div class="flex items-center gap-3 text-caption text-ink-muted"><code class="w-8">6</code><span class="h-2 rounded-pill bg-accent w-6"></span><span>24 px</span></div>
+                                                    <div class="flex items-center gap-3 text-caption text-ink-muted"><code class="w-8">8</code><span class="h-2 rounded-pill bg-accent w-8"></span><span>32 px</span></div>
+                                                    <div class="flex items-center gap-3 text-caption text-ink-muted"><code class="w-8">12</code><span class="h-2 rounded-pill bg-accent w-12"></span><span>48 px</span></div>
+                                                    <div class="flex items-center gap-3 text-caption text-ink-muted"><code class="w-8">16</code><span class="h-2 rounded-pill bg-accent w-16"></span><span>64 px</span></div>
+                                                    <div class="flex items-center gap-3 text-caption text-ink-muted"><code class="w-8">24</code><span class="h-2 rounded-pill bg-accent w-24"></span><span>96 px</span></div>
+                                            </div>
+</section>
+                <section class="ui-card p-4">
+    <h3 class="mb-4 mt-0 text-small font-semibold">Corner and elevation tokens</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="showcase-token"><span class="h-12 rounded-control border border-line bg-surface-muted"></span><span>Control · 8 px</span></div>
+                        <div class="showcase-token"><span class="h-12 rounded-card border border-line bg-surface-muted"></span><span>Card · 12 px</span></div>
+                        <div class="showcase-token"><span class="h-12 rounded-panel border border-line bg-surface-muted"></span><span>Panel · 16 px</span></div>
+                        <div class="showcase-token"><span class="h-12 rounded-control bg-surface shadow-quiet"></span><span>Quiet elevation</span></div>
+                        <div class="showcase-token"><span class="h-12 rounded-control bg-surface shadow-menu"></span><span>Menu elevation</span></div>
+                        <div class="showcase-token"><span class="h-12 rounded-control bg-surface shadow-dialog"></span><span>Dialog elevation</span></div>
+                    </div>
+</section>
+                <section class="ui-card p-4 tablet:col-span-2">
+    <div class="mb-4"><h3 class="mb-1 mt-0 text-small font-semibold">Studio workspace layout</h3><p class="m-0 text-caption text-ink-muted">Illustrative proportions for a future authoring surface; no editor behavior is active.</p></div>
+                    <div class="app-layout-demo" aria-label="Illustrative design system workspace layout">
+                        <div class="app-layout-demo-rail"><span>System</span><span>Tokens</span><span>Components</span></div>
+                        <div class="app-layout-demo-canvas"><span>Preview canvas</span><span class="app-layout-demo-preview"><i></i><i></i><i></i></span></div>
+                        <div class="app-layout-demo-properties"><span>Properties</span><span></span><span></span></div>
+                    </div>
+</section>
+            </div>
+        </section>
+
+        <section id="buttons" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Buttons</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Primary, secondary, quiet, and destructive tones with compact, default, large, icon, loading, and disabled states.</p>
+            </div>
+            <section class="ui-card p-4">
+    <div class="grid gap-5">
+                    <div class="showcase-row">
+                        <button
+    type="button"
+            class="ui-button ui-button--primary ui-button--md"
+>
+    
+    Primary action
+
+    </button>
+                        <button
+    type="button"
+            class="ui-button ui-button--secondary ui-button--md"
+>
+    
+    Secondary
+
+    </button>
+                        <button
+    type="button"
+            class="ui-button ui-button--quiet ui-button--md"
+>
+    
+    Quiet action
+
+    </button>
+                        <button
+    type="button"
+            class="ui-button ui-button--danger ui-button--md"
+>
+    
+    Remove
+
+    </button>
+                    </div>
+                    <div class="showcase-row">
+                        <button
+    type="button"
+            class="ui-button ui-button--primary ui-button--sm"
+>
+    
+    Compact
+
+    </button>
+                        <button
+    type="button"
+            class="ui-button ui-button--primary ui-button--md"
+>
+    
+    Default size
+
+    </button>
+                        <button
+    type="button"
+            class="ui-button ui-button--primary ui-button--lg"
+>
+    
+    Large action
+
+    </button>
+                        <button
+    type="button"
+            class="ui-button ui-button--primary ui-button--md"
+>
+    
+    With icon
+
+            <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+    </button>
+                        <button
+    type="button"
+    disabled     aria-busy="true"     class="ui-button ui-button--primary ui-button--md"
+>
+            <span class="ui-spinner" aria-hidden="true"></span>
+    
+    Saving
+
+    </button>
+                        <button
+    type="button"
+    disabled        class="ui-button ui-button--primary ui-button--md"
+>
+    
+    Disabled
+
+    </button>
+                        <button
+    type="button"
+    aria-label="More actions"
+    title="More actions"
+        class="ui-icon-button ui-button--quiet"
+>
+    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <circle cx="12" cy="12" r="1" />
+  <circle cx="19" cy="12" r="1" />
+  <circle cx="5" cy="12" r="1" />
+</svg>
+</button>
+                    </div>
+                    <div>
+                        <div class="mb-2 flex items-center justify-between gap-3">
+                            <span class="text-caption text-ink-muted">Copyable Blade example</span>
+                            <button
+    type="button"
+            class="ui-button ui-button--quiet ui-button--sm" data-copy-target="button-example"
+>
+            <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+    
+    Copy example
+
+    </button>
+                        </div>
+                        <pre id="button-example" class="code-sample"><code>{{ '<button
+    type="button"
+            class="ui-button ui-button--primary ui-button--md"
+>
+            <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+    
+    Continue
+
+    </button>
+' }}</code></pre>
+                        <span class="sr-only" aria-live="polite" data-copy-feedback-for="button-example"></span>
+                    </div>
+                </div>
+</section>
+        </section>
+
+        <section id="forms" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Form controls</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Labels, hints, errors, native form semantics, and keyboard focus states.</p>
+            </div>
+            <section class="ui-card p-4">
+    <div class="showcase-grid">
+                    <div class="grid gap-2">
+            <label class="ui-label" for="field-44d68ce3-5a55-4b6a-bea2-3fa3a8c5ccd6">Email address</label>
+    
+    <input
+        id="field-44d68ce3-5a55-4b6a-bea2-3fa3a8c5ccd6"
+        type="email"
+         aria-describedby="field-44d68ce3-5a55-4b6a-bea2-3fa3a8c5ccd6-hint"         class="ui-field" placeholder="you@example.com"
+    >
+
+            <p class="ui-help" id="field-44d68ce3-5a55-4b6a-bea2-3fa3a8c5ccd6-hint">Use your work email.</p>
+    </div>
+                    <div class="grid gap-2">
+            <label class="ui-label" for="field-97f81ff8-23cc-41e3-a6f0-23309a9a0734">Project name</label>
+    
+    <input
+        id="field-97f81ff8-23cc-41e3-a6f0-23309a9a0734"
+        type="text"
+         aria-invalid="true" aria-describedby="field-97f81ff8-23cc-41e3-a6f0-23309a9a0734-error"         class="ui-field" value="Northstar"
+    >
+
+            <p class="ui-help" id="field-97f81ff8-23cc-41e3-a6f0-23309a9a0734-error" role="alert">A project with this name already exists.</p>
+    </div>
+                    <div class="grid gap-2">
+            <label class="ui-label" for="field-b7443c26-b6eb-4899-8481-ff911e90482e">Description</label>
+    
+    <textarea
+        id="field-b7443c26-b6eb-4899-8481-ff911e90482e"
+        rows="4"
+         aria-describedby="field-b7443c26-b6eb-4899-8481-ff911e90482e-hint"         class="ui-field min-h-28 resize-y" placeholder="Describe the design system…"
+    ></textarea>
+
+            <p class="ui-help" id="field-b7443c26-b6eb-4899-8481-ff911e90482e-hint">Keep the description short and specific.</p>
+    </div>
+                    <div class="grid gap-2">
+            <label class="ui-label" for="field-828278e1-eac7-4826-af1d-7bdf5a12ab49">Interface language</label>
+    
+    <select
+        id="field-828278e1-eac7-4826-af1d-7bdf5a12ab49"
+         aria-describedby="field-828278e1-eac7-4826-af1d-7bdf5a12ab49-hint"         class="ui-field"
+    ><option>English — LTR</option>
+                        <option>العربية — RTL</option>
+                        <option>Français — LTR</option></select>
+
+            <p class="ui-help" id="field-828278e1-eac7-4826-af1d-7bdf5a12ab49-hint">Direction updates with the language preference.</p>
+    </div>
+                    <fieldset class="grid gap-3 border-0 p-0">
+                        <legend class="ui-label mb-2">Notifications</legend>
+                        <label class="flex items-start gap-3 text-small">
+    <input
+        type="checkbox"
+        checked                class="ui-choice-control mt-1 size-4"
+    >
+    <span class="grid gap-1">
+        <span class="font-medium text-ink">Product updates</span>
+                    <span class="text-ink-muted">Occasional product announcements.</span>
+            </span>
+</label>
+                        <label class="flex items-start gap-3 text-small">
+    <input
+        type="checkbox"
+                disabled        class="ui-choice-control mt-1 size-4"
+    >
+    <span class="grid gap-1">
+        <span class="font-medium text-ink">Usage reminders</span>
+                    <span class="text-ink-muted">Disabled state example.</span>
+            </span>
+</label>
+                    </fieldset>
+                    <fieldset class="grid gap-3 border-0 p-0">
+                        <legend class="ui-label mb-2">Preferred preview</legend>
+                        <label class="flex items-start gap-3 text-small">
+    <input
+        type="radio"
+        checked                class="ui-choice-control mt-1 size-4" name="preview-theme"
+    >
+    <span class="grid gap-1">
+        <span class="font-medium text-ink">Light theme</span>
+            </span>
+</label>
+                        <label class="flex items-start gap-3 text-small">
+    <input
+        type="radio"
+                        class="ui-choice-control mt-1 size-4" name="preview-theme"
+    >
+    <span class="grid gap-1">
+        <span class="font-medium text-ink">Dark theme</span>
+            </span>
+</label>
+                    </fieldset>
+                    <div class="grid content-start gap-3">
+                        <div class="flex items-center justify-between gap-4">
+    <div class="grid gap-1">
+        <span class="ui-label">Enable design hints</span>
+                    <span class="ui-help">A local, interactive switch example.</span>
+            </div>
+
+    <div x-data="{ enabled: true }" class="shrink-0">
+        <button
+            type="button"
+            role="switch"
+            :aria-checked="enabled.toString()"
+            @click="enabled = ! enabled"
+                        class="ui-switch"
+            :class="enabled ? 'is-on' : ''"
+            aria-label="Enable design hints"
+        >
+            <span class="ui-switch-thumb" aria-hidden="true"></span>
+        </button>
+            </div>
+</div>
+                        <div class="flex items-center justify-between gap-4">
+    <div class="grid gap-1">
+        <span class="ui-label">Disabled setting</span>
+                    <span class="ui-help">This control cannot be changed.</span>
+            </div>
+
+    <div x-data="{ enabled: false }" class="shrink-0">
+        <button
+            type="button"
+            role="switch"
+            :aria-checked="enabled.toString()"
+            @click="enabled = ! enabled"
+            disabled            class="ui-switch"
+            :class="enabled ? 'is-on' : ''"
+            aria-label="Disabled setting"
+        >
+            <span class="ui-switch-thumb" aria-hidden="true"></span>
+        </button>
+            </div>
+</div>
+                    </div>
+                </div>
+</section>
+            <div class="showcase-copy-example mt-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-caption text-ink-muted">Copyable Blade example</span>
+                    <button
+    type="button"
+            class="ui-button ui-button--quiet ui-button--sm" data-copy-target="input-example"
+>
+            <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+    
+    Copy example
+
+    </button>
+                </div>
+                <pre id="input-example" class="code-sample"><code>{{ '<div class="grid gap-2">
+            <label class="ui-label" for="field-d51111c2-47dc-4421-b338-b7ab06143e50">Email address</label>
+    
+    <input
+        id="field-d51111c2-47dc-4421-b338-b7ab06143e50"
+        type="email"
+         aria-describedby="field-d51111c2-47dc-4421-b338-b7ab06143e50-hint"         class="ui-field"
+    >
+
+            <p class="ui-help" id="field-d51111c2-47dc-4421-b338-b7ab06143e50-hint">Use your work email.</p>
+    </div>
+' }}</code></pre>
+                <span class="sr-only" aria-live="polite" data-copy-feedback-for="input-example"></span>
+            </div>
+        </section>
+
+        <section id="feedback" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Badges and feedback</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Every status combines a label with its tone; color is not the only signal.</p>
+            </div>
+            <div class="grid gap-4">
+                <section class="ui-card p-4">
+    <div class="showcase-row">
+                        <span class="ui-badge ui-badge--neutral">
+        Neutral
+</span>
+                        <span class="ui-badge ui-badge--accent">
+            <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+        Current
+</span>
+                        <span class="ui-badge ui-badge--success">
+            <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+        Ready
+</span>
+                        <span class="ui-badge ui-badge--warning">
+            <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+        Needs review
+</span>
+                        <span class="ui-badge ui-badge--danger">
+            <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+        Unavailable
+</span>
+                        <span class="ui-badge ui-badge--info">
+            <span class="size-1.5 rounded-full bg-current" aria-hidden="true"></span>
+        Information
+</span>
+                    </div>
+</section>
+                <div class="showcase-grid">
+                    <div class="ui-alert ui-alert--info" role="status" >
+    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon mt-0.5 shrink-0 text-info"
+>
+        <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+    <div class="grid gap-1">
+                    <p class="m-0 font-semibold" >Information</p>
+                <div class="text-small text-ink-muted"><span >The component reference is available only in local and test environments.</span></div>
+    </div>
+</div>
+                    <div class="ui-alert ui-alert--success" role="status" >
+    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon mt-0.5 shrink-0 text-success"
+>
+        <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg>
+    <div class="grid gap-1">
+                    <p class="m-0 font-semibold" >Saved</p>
+                <div class="text-small text-ink-muted"><span >This message is an example state; it does not represent persisted product data.</span></div>
+    </div>
+</div>
+                    <div class="ui-alert ui-alert--warning" role="status" >
+    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon mt-0.5 shrink-0 text-warning"
+>
+        <circle cx="12" cy="12" r="10" />
+  <line x1="12" x2="12" y1="8" y2="12" />
+  <line x1="12" x2="12.01" y1="16" y2="16" />
+</svg>
+    <div class="grid gap-1">
+                    <p class="m-0 font-semibold" >Review required</p>
+                <div class="text-small text-ink-muted"><span >A warning uses text, an icon, and a semantic color.</span></div>
+    </div>
+</div>
+                    <div class="ui-alert ui-alert--danger" role="alert" >
+    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon mt-0.5 shrink-0 text-danger"
+>
+        <circle cx="12" cy="12" r="10" />
+  <line x1="12" x2="12" y1="8" y2="12" />
+  <line x1="12" x2="12.01" y1="16" y2="16" />
+</svg>
+    <div class="grid gap-1">
+                    <p class="m-0 font-semibold" >Action unavailable</p>
+                <div class="text-small text-ink-muted"><span >The control cannot continue until its dependency exists.</span></div>
+    </div>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menus" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Menus, tooltips, and commands</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Use the menu button or press Ctrl K / Command K to open the local command palette.</p>
+            </div>
+            <section class="ui-card p-4">
+    <div class="showcase-row">
+                    <div x-data="{ open: false }" @keydown.escape.window="open = false; $refs.trigger?.focus()" class="relative inline-flex text-end">
+    <button x-ref="trigger" type="button" class="ui-button ui-button--secondary ui-button--md" @click="open = ! open; if (open) $nextTick(() => $refs.menu.querySelector('[role=menuitem]:not(:disabled)')?.focus())" :aria-expanded="open.toString()" aria-haspopup="menu" >
+        Open dropdown <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="m6 9 6 6 6-6" />
+</svg>
+    </button>
+
+    <div x-ref="menu" x-cloak x-show="open" x-transition.origin.top @click.outside="open = false" @keydown.escape.stop="open = false; $refs.trigger.focus()" class="ui-menu" role="menu">
+        <button type="button" role="menuitem" class="ui-menu-item"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</svg>
+ Account</button>
+                        <button type="button" role="menuitem" class="ui-menu-item"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</svg>
+ Preferences</button>
+                        <button type="button" role="menuitem" class="ui-menu-item" disabled><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg>
+ Export unavailable</button>
+    </div>
+</div>
+
+                    <span class="ui-tooltip-wrap">
+    <button type="button" class="ui-button ui-button--secondary ui-button--md" aria-describedby="tooltip-26676170-1c31-4eb5-afc7-9554e3575bab">
+        Focus or hover for a tooltip
+    </button>
+    <span class="ui-tooltip" role="tooltip" id="tooltip-26676170-1c31-4eb5-afc7-9554e3575bab">A short contextual hint appears on hover and keyboard focus.</span>
+</span>
+
+                    <button type="button" class="ui-button ui-button--quiet ui-button--md" data-command-open><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+</svg>
+ Open command palette</button>
+                </div>
+</section>
+        </section>
+
+        <section id="overlays" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Dialogs and drawers</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Native dialog semantics provide modal focus behavior, Escape handling, and focus return.</p>
+            </div>
+            <section class="ui-card p-4">
+    <div class="showcase-row">
+                    <div >
+    <span class="contents" data-dialog-open="example-dialog">
+        <button type="button" class="ui-button ui-button--secondary ui-button--md">Open dialog</button>
+    </span>
+
+    <dialog class="ui-dialog" id="example-dialog" data-backdrop-close aria-labelledby="example-dialog-title"  aria-describedby="example-dialog-description" >
+        <div class="ui-dialog-panel max-w-xl">
+            <header class="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
+                <div class="grid gap-1">
+                    <h2 class="m-0 text-lead font-semibold" id="example-dialog-title">Review design tokens</h2>
+                                            <p class="m-0 text-small text-ink-muted" id="example-dialog-description">Confirm the local preview before continuing.</p>
+                                    </div>
+                <form method="dialog">
+                    <button type="submit" class="ui-icon-button" aria-label="Close dialog">
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+                    </button>
+                </form>
+            </header>
+            <div class="p-5"><p class="m-0 text-small text-ink-muted">This dialog demonstrates a focused task with a short description and explicit actions.</p></div>
+                            <footer class="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-4"><form method="dialog"><button class="ui-button ui-button--quiet ui-button--md" type="submit">Cancel</button></form>
+                            <form method="dialog"><button class="ui-button ui-button--primary ui-button--md" type="submit">Done</button></form></footer>
+                    </div>
+    </dialog>
+</div>
+                    <div >
+    <span class="contents" data-dialog-open="example-drawer">
+        <button type="button" class="ui-button ui-button--secondary ui-button--md">Open drawer</button>
+    </span>
+
+    <dialog class="ui-dialog ui-dialog--drawer" id="example-drawer" data-backdrop-close aria-labelledby="example-drawer-title">
+        <div class="ui-dialog-panel">
+            <header class="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
+                <div class="grid gap-1">
+                    <h2 class="m-0 text-lead font-semibold" id="example-drawer-title" >Preview settings</h2>
+                                            <p class="m-0 text-small text-ink-muted">A side panel for secondary controls.</p>
+                                    </div>
+                <form method="dialog">
+                    <button type="submit" class="ui-icon-button" aria-label="Close panel" data-i18n-aria="closePanel">
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+                    </button>
+                </form>
+            </header>
+            <div class="p-5"><div class="grid gap-5">
+                            <div class="flex items-center justify-between gap-4">
+    <div class="grid gap-1">
+        <span class="ui-label">Dark preview</span>
+                    <span class="ui-help">Theme preference is saved locally.</span>
+            </div>
+
+    <div x-data="{ enabled: false }" class="shrink-0">
+        <button
+            type="button"
+            role="switch"
+            :aria-checked="enabled.toString()"
+            @click="enabled = ! enabled"
+                        class="ui-switch"
+            :class="enabled ? 'is-on' : ''"
+            aria-label="Dark preview"
+        >
+            <span class="ui-switch-thumb" aria-hidden="true"></span>
+        </button>
+            </div>
+</div>
+                            <div class="grid gap-2">
+            <label class="ui-label" for="field-9b43c687-7848-4fc0-ba07-36dc598d48f8">Locale</label>
+    
+    <select
+        id="field-9b43c687-7848-4fc0-ba07-36dc598d48f8"
+                class="ui-field"
+    ><option>English</option><option>العربية</option></select>
+
+    </div>
+                        </div></div>
+                    </div>
+    </dialog>
+</div>
+                </div>
+</section>
+        </section>
+
+        <section id="tabs" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Tabs and accordion</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Tabs support arrow-key movement; accordion sections use native details and summary elements.</p>
+            </div>
+            <section class="ui-card p-4">
+    <div x-data="{ active: 0 }" >
+    <div class="ui-tab-list" role="tablist" aria-label="Sections">
+                    <button
+                type="button"
+                class="ui-tab"
+                role="tab"
+                id="tab-0"
+                aria-controls="panel-0"
+                :aria-selected="(active === 0).toString()"
+                @click="active = 0"
+                @keydown.right.prevent="active = (active + (document.documentElement.dir === 'rtl' ? 2 : 1)) % 3; $nextTick(() => $el.parentElement.querySelector('[aria-selected=true]').focus())"
+                @keydown.left.prevent="active = (active + (document.documentElement.dir === 'rtl' ? 1 : 2)) % 3; $nextTick(() => $el.parentElement.querySelector('[aria-selected=true]').focus())"
+            >
+                Overview
+            </button>
+                    <button
+                type="button"
+                class="ui-tab"
+                role="tab"
+                id="tab-1"
+                aria-controls="panel-1"
+                :aria-selected="(active === 1).toString()"
+                @click="active = 1"
+                @keydown.right.prevent="active = (active + (document.documentElement.dir === 'rtl' ? 2 : 1)) % 3; $nextTick(() => $el.parentElement.querySelector('[aria-selected=true]').focus())"
+                @keydown.left.prevent="active = (active + (document.documentElement.dir === 'rtl' ? 1 : 2)) % 3; $nextTick(() => $el.parentElement.querySelector('[aria-selected=true]').focus())"
+            >
+                Tokens
+            </button>
+                    <button
+                type="button"
+                class="ui-tab"
+                role="tab"
+                id="tab-2"
+                aria-controls="panel-2"
+                :aria-selected="(active === 2).toString()"
+                @click="active = 2"
+                @keydown.right.prevent="active = (active + (document.documentElement.dir === 'rtl' ? 2 : 1)) % 3; $nextTick(() => $el.parentElement.querySelector('[aria-selected=true]').focus())"
+                @keydown.left.prevent="active = (active + (document.documentElement.dir === 'rtl' ? 1 : 2)) % 3; $nextTick(() => $el.parentElement.querySelector('[aria-selected=true]').focus())"
+            >
+                Accessibility
+            </button>
+            </div>
+
+            <section
+            x-cloak
+            x-show="active === 0"
+            id="panel-0"
+            role="tabpanel"
+            aria-labelledby="tab-0"
+            tabindex="0"
+            class="py-4"
+        >
+            A concise summary for this section.
+        </section>
+            <section
+            x-cloak
+            x-show="active === 1"
+            id="panel-1"
+            role="tabpanel"
+            aria-labelledby="tab-1"
+            tabindex="0"
+            class="py-4"
+        >
+            Semantic tokens power the component library.
+        </section>
+            <section
+            x-cloak
+            x-show="active === 2"
+            id="panel-2"
+            role="tabpanel"
+            aria-labelledby="tab-2"
+            tabindex="0"
+            class="py-4"
+        >
+            Keyboard interaction and visible focus are part of each component contract.
+        </section>
+    </div>
+                <div class="mt-5">
+                    <details class="ui-accordion"  open  >
+    <summary>How does the theme switcher work?</summary>
+    <div class="ui-accordion-content">It stores a light or dark preference locally in the browser and applies semantic tokens without a server request.</div>
+</details>
+                    <details class="ui-accordion"  >
+    <summary>Are scan results shown here?</summary>
+    <div class="ui-accordion-content">No. Browser scanning and product data are unavailable in this approved foundation slice.</div>
+</details>
+                </div>
+                <div class="showcase-copy-example mt-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-caption text-ink-muted">Copyable Blade example</span>
+                        <button
+    type="button"
+            class="ui-button ui-button--quiet ui-button--sm" data-copy-target="tabs-example"
+>
+            <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg>
+    
+    Copy example
+
+    </button>
+                    </div>
+                    <pre id="tabs-example" class="code-sample"><code>&lt;x-ui.tabs :tabs="['Overview', 'Tokens']" /&gt;</code></pre>
+                    <span class="sr-only" aria-live="polite" data-copy-feedback-for="tabs-example"></span>
+                </div>
+</section>
+        </section>
+
+        <section id="data-display" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Tables, pagination, and navigation</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">The following rows are labelled component examples and do not represent live data.</p>
+            </div>
+            <section class="ui-card p-4">
+    <div class="ui-table-wrap" role="region" aria-label="Example component table" tabindex="0">
+    <table class="ui-table">
+                    <caption>Example component rows — not product data</caption>
+                <thead><tr><th scope="col">Component</th><th scope="col">Variant</th><th scope="col">State</th></tr></thead>
+                    <tbody>
+                        <tr><td>Button</td><td>Primary</td><td><span class="ui-badge ui-badge--success">
+        Ready
+</span>
+</td></tr>
+                        <tr><td>Input</td><td>Default</td><td><span class="ui-badge ui-badge--info">
+        Documented
+</span>
+</td></tr>
+                        <tr><td>Dialog</td><td>Modal</td><td><span class="ui-badge ui-badge--accent">
+        Interactive
+</span>
+</td></tr>
+                    </tbody>
+    </table>
+</div>
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
+                    <nav aria-label="Breadcrumb">
+    <ol class="m-0 flex flex-wrap items-center gap-2 p-0 text-small text-ink-muted">
+                    <li class="inline-flex items-center gap-2">
+                                                    <span  >Design</span>
+                            </li>
+                    <li class="inline-flex items-center gap-2">
+                                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="m9 18 6-6-6-6" />
+</svg>
+                                                    <span  >Components</span>
+                            </li>
+                    <li class="inline-flex items-center gap-2">
+                                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="m9 18 6-6-6-6" />
+</svg>
+                                                    <span  aria-current="page" class="font-medium text-ink"  >Tables</span>
+                            </li>
+            </ol>
+</nav>
+                    <nav x-data="{ page: 2 }" class="ui-pagination" aria-label="Pagination">
+    <button type="button" class="ui-page-button" aria-label="Previous page" @click="page = Math.max(1, page - 1)" :disabled="page === 1">
+        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="m15 18-6-6 6-6" />
+</svg>
+    </button>
+            <button
+            type="button"
+            class="ui-page-button"
+            :aria-current="page === 1 ? 'page' : null"
+            :aria-label="'Page 1'"
+            @click="page = 1"
+        >1</button>
+            <button
+            type="button"
+            class="ui-page-button"
+            :aria-current="page === 2 ? 'page' : null"
+            :aria-label="'Page 2'"
+            @click="page = 2"
+        >2</button>
+            <button
+            type="button"
+            class="ui-page-button"
+            :aria-current="page === 3 ? 'page' : null"
+            :aria-label="'Page 3'"
+            @click="page = 3"
+        >3</button>
+            <button
+            type="button"
+            class="ui-page-button"
+            :aria-current="page === 4 ? 'page' : null"
+            :aria-label="'Page 4'"
+            @click="page = 4"
+        >4</button>
+        <button type="button" class="ui-page-button" aria-label="Next page" @click="page = Math.min(4, page + 1)" :disabled="page === 4">
+        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="m9 18 6-6-6-6" />
+</svg>
+    </button>
+</nav>
+                </div>
+</section>
+        </section>
+
+        <section id="states" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Avatars, loading, skeletons, and empty states</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Motion respects reduced-motion preferences. Empty states explain the available next step.</p>
+            </div>
+            <div class="showcase-grid">
+                <section class="ui-card p-4">
+    <div class="showcase-row">
+                        <span class="inline-grid shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-surface-muted font-semibold text-ink size-8 text-caption" role="img" aria-label="FORMIQ member">
+            <span aria-hidden="true">FH</span>
+    </span>
+                        <span class="inline-grid shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-surface-muted font-semibold text-ink size-10 text-small" role="img" aria-label="Leila Mansour">
+            <span aria-hidden="true">LM</span>
+    </span>
+                        <span class="inline-grid shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-surface-muted font-semibold text-ink size-12 text-body" role="img" aria-label="Amine Kabbaj">
+            <span aria-hidden="true">AK</span>
+    </span>
+                    </div>
+                    <div class="mt-5 grid gap-3">
+                        <span class="inline-flex items-center gap-2 text-small text-ink-muted" role="status" aria-live="polite">
+    <span class="ui-spinner " aria-hidden="true"></span>
+    <span>Loading component preview</span>
+</span>
+                        <span
+    aria-hidden="true"
+     style="width: 65%"         class="ui-skeleton h-3 rounded-control"
+></span>
+                        <span
+    aria-hidden="true"
+            class="ui-skeleton h-20 rounded-card"
+></span>
+                    </div>
+</section>
+                <section class="ui-card">
+    <section class="grid justify-items-center gap-3 px-5 py-10 text-center">
+    <span class="grid size-11 place-items-center rounded-card border border-line bg-surface-muted text-ink-muted">
+        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+  <path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+</svg>
+    </span>
+    <div class="grid max-w-reading gap-1">
+        <h3 class="m-0 text-body font-semibold">No components saved</h3>
+                    <p class="m-0 text-small text-ink-muted">Saved design components will appear here when that module becomes available.</p>
+            </div>
+        <button
+    type="button"
+    disabled        class="ui-button ui-button--secondary ui-button--md"
+>
+    
+    Save component unavailable
+
+    </button>
+</section>
+</section>
+            </div>
+        </section>
+
+        <section id="shell" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">Navigation group</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Grouped sidebar navigation expands and collapses with native keyboard behavior.</p>
+            </div>
+            <section class="ui-card p-4 max-w-xl">
+    <details class="app-nav-group"  open >
+    <summary class="nav-group-heading cursor-pointer list-none rounded-control py-1.5 hover:text-ink focus-visible:outline-offset-2">
+        <span >Workspace example</span>
+    </summary>
+    <div class="app-nav-list">
+                                    <a class="app-nav-link" href="http://127.0.0.1:8117/__internal/components" aria-label="Component library" title="Component library"   aria-current="page" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M12 5v16" />
+  <path d="M16 13h2" />
+  <path d="M16 9h2" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+  <path d="M6 13h2" />
+  <path d="M6 9h2" />
+</svg>
+                    <span class="sidebar-collapsed-label" >Component library</span>
+                                    </a>
+                                                <button type="button" class="app-nav-link" aria-label="Projects" title="Projects"  aria-disabled="true"  aria-describedby="availability-b7ba34db-3107-4b3b-bcce-b6040c95f43e" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
+  <path d="M8 10v4" />
+  <path d="M12 10v2" />
+  <path d="M16 10v6" />
+</svg>
+                    <span class="sidebar-collapsed-label" >Projects</span>
+                </button>
+                                                <button type="button" class="app-nav-link" aria-label="Website Auditor" title="Website Auditor"  aria-disabled="true"  aria-describedby="availability-b7ba34db-3107-4b3b-bcce-b6040c95f43e" >
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon app-nav-icon"
+>
+        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="1" />
+  <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+</svg>
+                    <span class="sidebar-collapsed-label" >Website Auditor</span>
+                </button>
+                        </div>
+            <span class="sr-only" id="availability-b7ba34db-3107-4b3b-bcce-b6040c95f43e" data-i18n="comingSoonNote">Planned feature, not available in this foundation.</span>
+    </details>
+</section>
+        </section>
+
+        <section id="directions" class="showcase-section">
+            <div class="mb-4">
+                <h2 class="m-0 text-title font-semibold">RTL and LTR layout preview</h2>
+                <p class="mb-0 mt-1 text-small text-ink-muted">Logical spacing and mirrored directional icons support both writing directions.</p>
+            </div>
+            <div class="showcase-grid">
+                <div class="ui-card p-5" lang="en" dir="ltr">
+                    <p class="m-0 text-caption text-ink-subtle">LTR</p>
+                    <div class="mt-3 flex items-center justify-between gap-3"><span class="text-small">System navigation</span><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="m9 18 6-6-6-6" />
+</svg>
+</div>
+                    <div class="mt-4"><div class="grid gap-2">
+            <label class="ui-label" for="field-1d8427cb-3761-40f5-b909-59b87f45629f">Workspace name</label>
+    
+    <input
+        id="field-1d8427cb-3761-40f5-b909-59b87f45629f"
+        type="text"
+                class="ui-field" value="Northstar"
+    >
+
+    </div>
+</div>
+                    <code class="isolate-ltr mt-3 block text-caption">https://example.test/design-system</code>
+                </div>
+                <div class="ui-card p-5" lang="ar" dir="rtl">
+                    <p class="m-0 text-caption text-ink-subtle">RTL</p>
+                    <div class="mt-3 flex items-center justify-between gap-3"><span class="font-arabic text-small">التنقل داخل النظام</span><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="m9 18 6-6-6-6" />
+</svg>
+</div>
+                    <div class="mt-4"><div class="grid gap-2">
+            <label class="ui-label" for="field-7be2e67f-cd73-4803-9868-6f85404920aa">اسم مساحة العمل</label>
+    
+    <input
+        id="field-7be2e67f-cd73-4803-9868-6f85404920aa"
+        type="text"
+                class="ui-field" value="Northstar"
+    >
+
+    </div>
+</div>
+                    <code class="isolate-ltr mt-3 block text-caption">https://example.test/design-system</code>
+                </div>
+            </div>
+        </section>
+            </div>
+        </div>
+    </div>
+                </main>
+            </div>
+        </div>
+
+        <dialog class="ui-dialog" id="formiq-command-palette" aria-labelledby="command-palette-title" data-backdrop-close>
+    <div class="ui-dialog-panel">
+        <h2 id="command-palette-title" class="sr-only" data-i18n="commandPalette">Command palette</h2>
+        <div class="flex items-center gap-3 border-b border-line px-4">
+            <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon shrink-0 text-ink-subtle"
+>
+        <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+            <input class="min-h-14 min-w-0 flex-1 border-0 bg-transparent text-body outline-none placeholder:text-ink-subtle focus:ring-0" type="search" placeholder="Search or jump to…" data-i18n="search" data-command-search data-i18n-aria="search" aria-label="Search or jump to…">
+            <kbd class="hidden rounded-control border border-line px-1.5 py-1 text-caption text-ink-subtle sm:inline">Esc</kbd>
+        </div>
+        <div class="max-h-96 overflow-y-auto p-2" role="listbox" aria-label="Commands" data-i18n-aria="commandsLabel">
+                                                <a class="ui-menu-item" role="option" href="http://127.0.0.1:8117/__internal/app-preview" data-command-item>
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
+                        <span class="grid flex-1 gap-0.5">
+                            <span  data-i18n="overview" >Overview</span>
+                                                    </span>
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon text-ink-subtle"
+>
+        <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+  <path d="m9 10-5 5 5 5" />
+</svg>
+                    </a>
+                                                                <a class="ui-menu-item" role="option" href="http://127.0.0.1:8117/__internal/components" data-command-item>
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M12 5v16" />
+  <path d="M16 13h2" />
+  <path d="M16 9h2" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+  <path d="M6 13h2" />
+  <path d="M6 9h2" />
+</svg>
+                        <span class="grid flex-1 gap-0.5">
+                            <span  data-i18n="componentLibrary" >Component library</span>
+                                                    </span>
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon text-ink-subtle"
+>
+        <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+  <path d="m9 10-5 5 5 5" />
+</svg>
+                    </a>
+                                                                <a class="ui-menu-item" role="option" href="http://127.0.0.1:8117/settings/profile" data-command-item>
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" />
+</svg>
+                        <span class="grid flex-1 gap-0.5">
+                            <span  data-i18n="settings" >Settings</span>
+                                                    </span>
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon text-ink-subtle"
+>
+        <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+  <path d="m9 10-5 5 5 5" />
+</svg>
+                    </a>
+                                        <p class="m-0 px-3 py-5 text-center text-small text-ink-muted" data-command-empty data-i18n="noCommandMatch" hidden>No matching commands.</p>
+        </div>
+        <footer class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-4 py-3 text-caption text-ink-subtle">
+            <span><kbd class="rounded-sm border border-line px-1">↑</kbd> <kbd class="rounded-sm border border-line px-1">↓</kbd> <span data-i18n="commandNavigation">Navigate</span></span>
+            <span><kbd class="rounded-sm border border-line px-1">Enter</kbd> <span data-i18n="commandOpen">Open</span></span>
+            <span><kbd class="rounded-sm border border-line px-1">Esc</kbd> <span data-i18n="commandClose">Close</span></span>
+        </footer>
+    </div>
+</dialog>
+        <script src="http://127.0.0.1:8117/flux/flux.js?id=e3842fc3" data-navigate-once></script>
+    <!-- Livewire Scripts -->
+<script src="http://127.0.0.1:8117/livewire-394d6574/livewire.js?id=030a0116"   data-csrf="cOMPfFjIbzeKtoV310jWSWavQs87h4a7fHEmnHXs" data-module-url="http://127.0.0.1:8117/livewire-394d6574" data-update-uri="http://127.0.0.1:8117/livewire-394d6574/update" data-navigate-once="true"></script>
+</body>
+</html>

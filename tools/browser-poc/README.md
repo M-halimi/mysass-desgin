@@ -7,9 +7,12 @@ This folder contains the isolated, provider-neutral capture contract and a fixtu
 - `capture-contract.mjs` validates bounded request/result shapes and distinguishes fixture output from real provider artifacts.
 - `capture-runner.mjs` invokes any adapter that implements `capture(request)` and checks the normalized result.
 - `fixture-provider.mjs` exercises the contract without launching a browser or making a network request.
+- `ssrf-policy-fixture-model.mjs` models selected destination-policy decisions from injected fixture values; it does not perform DNS resolution or network I/O and is not a production security control.
 - `fixture-demo.mjs` prints explicitly labelled fixture output.
 
 The fixture provider does not capture a page, produce a screenshot, read a DOM, or measure computed CSS. Its measurements are example data used only to test the contract. The request timeout is validated and passed to adapters, but the runner does not enforce elapsed time. The result validator's URL checks are syntactic; they do not resolve DNS or prevent SSRF. No provider adapter or egress-control layer is implemented in this checkpoint.
+
+The policy fixture model uses a deliberately limited IPv4/IPv6 range list and injected DNS/peer values. It is not an authoritative or complete address registry, does not verify a socket peer, and does not prevent DNS rebinding outside the test model. Passing these tests is not evidence that any browser provider, proxy, firewall, or production scanner is SSRF-safe.
 
 ## Run the local checks
 
@@ -17,6 +20,7 @@ From the repository root:
 
 ```powershell
 node --test --test-isolation=none tools/browser-poc/test/*.test.mjs
+node --check tools/browser-poc/src/ssrf-policy-fixture-model.mjs
 node tools/browser-poc/src/fixture-demo.mjs
 ```
 

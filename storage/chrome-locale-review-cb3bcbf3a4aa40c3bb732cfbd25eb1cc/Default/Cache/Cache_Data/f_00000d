@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-page="home" data-title-i18n="homeTitle">
+    <head>
+        <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark">
+<meta name="csrf-token" content="S4jbjREaugt8Rh3CjRAvU5IIacUTkGtpWnoCAd7z">
+
+<title>
+    FORMIQ — Great design deserves a system - FORMIQ
+</title>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<script>
+    try {
+        const theme = document.documentElement.dataset.preferredTheme || localStorage.getItem('formiq.theme');
+        const locale = document.documentElement.dataset.preferredLocale || localStorage.getItem('formiq.locale');
+
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+        if (theme === 'light') document.documentElement.classList.remove('dark');
+        if (locale === 'ar' || locale === 'en' || locale === 'fr') {
+            document.documentElement.lang = locale;
+            document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+        }
+    } catch {
+        // Use the server-rendered language and default light theme when storage is blocked.
+    }
+</script>
+
+<script type="module" src="http://[::1]:5173/@vite/client" data-navigate-track="reload"></script><link rel="stylesheet" href="http://[::1]:5173/resources/css/app.css" data-navigate-track="reload" /><script type="module" src="http://[::1]:5173/resources/js/app.js" data-navigate-track="reload"></script>    <!-- Livewire Styles --><style >[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak="x-cloak"],[x-cloak=""] {display: none !important;}[wire\:cloak="wire:cloak"],[wire\:cloak=""] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}</style>
+</head>
+    <body class="marketing-page min-h-screen bg-canvas text-ink">
+        <a class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-dialog focus:rounded-control focus:bg-surface focus:px-4 focus:py-2" href="#main-content" data-i18n="skipToContent">Skip to content</a>
+
+        <header class="marketing-nav" x-data="{ open: false }">
+            <a class="app-brand" href="http://127.0.0.1:8088" data-i18n-aria="homeLogo" aria-label="FORMIQ home">
+    <span class="app-brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-current size-5" aria-hidden="true">
+    <path d="M5 4.5h14v4H9v3.25h8v4H9v3.75H5z" fill="currentColor" />
+    <circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" />
+</svg>
+</span>
+    <span class="app-brand-word">FORMIQ</span>
+</a>
+
+            <nav class="marketing-nav-links" aria-label="Primary navigation" data-i18n-aria="primaryNavigation">
+                <a class="marketing-nav-link" href="#capabilities" data-i18n="navProduct">Product</a>
+                <a class="marketing-nav-link" href="#library" data-i18n="navSystems">Design systems</a>
+                <a class="marketing-nav-link" href="http://127.0.0.1:8088/buttons" data-i18n="navButtons">Button library</a>
+                <a class="marketing-nav-link" href="http://127.0.0.1:8088/studio" data-i18n="navStudio">Design Studio</a>
+                <a class="marketing-nav-link" href="#resources" data-i18n="navResources">Resources</a>
+                <a class="marketing-nav-link" href="#pricing" data-i18n="navPricing">Pricing</a>
+            </nav>
+
+            <div class="marketing-nav-actions">
+                <button type="button" class="ui-icon-button" data-theme-toggle data-i18n-aria="switchTheme" aria-label="Switch color theme" title="Switch color theme">
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon dark:hidden"
+>
+        <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+                    <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon hidden dark:block"
+>
+        <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+                </button>
+
+                <div x-data="{ open: false }" @keydown.escape.window="open = false; $refs.trigger?.focus()" class="relative inline-flex text-end marketing-locale">
+    <button x-ref="trigger" type="button" class="ui-button ui-button--secondary ui-button--md" @click="open = ! open; if (open) $nextTick(() => $refs.menu.querySelector('[role=menuitem]:not(:disabled)')?.focus())" :aria-expanded="open.toString()" aria-haspopup="menu"  aria-label="Choose interface language" >
+        <span class="inline-flex items-center gap-2"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="m5 8 6 6" />
+  <path d="m4 14 6-6 2-3" />
+  <path d="M2 5h12" />
+  <path d="M7 2h1" />
+  <path d="m22 22-5-10-5 10" />
+  <path d="M14 18h6" />
+</svg>
+<span data-locale-current>EN</span></span>
+    </button>
+
+    <div x-ref="menu" x-cloak x-show="open" x-transition.origin.top @click.outside="open = false" @keydown.escape.stop="open = false; $refs.trigger.focus()" class="ui-menu" role="menu">
+        <button type="button" class="ui-menu-item" role="menuitem" data-locale-choice="en" lang="en" dir="ltr" x-on:click="open = false; $refs.trigger.focus()">English</button>
+                    <button type="button" class="ui-menu-item" role="menuitem" data-locale-choice="fr" lang="fr" dir="ltr" x-on:click="open = false; $refs.trigger.focus()">Français</button>
+                    <button type="button" class="ui-menu-item" role="menuitem" data-locale-choice="ar" lang="ar" dir="rtl" x-on:click="open = false; $refs.trigger.focus()">العربية</button>
+    </div>
+</div>
+
+                                    <a class="marketing-nav-link marketing-sign-in" href="http://127.0.0.1:8088/login" data-i18n="signIn">Sign in</a>
+                                                    <a class="ui-button ui-button--primary ui-button--md marketing-primary" href="http://127.0.0.1:8088/register" data-i18n="getStarted">Get started</a>
+                
+                <div>
+                    <button type="button" class="ui-icon-button marketing-menu-toggle" aria-label="Open navigation" aria-controls="mobile-menu" data-i18n-aria="openNavigation" x-ref="menuTrigger" x-bind:aria-expanded="open.toString()" x-on:click="open = ! open">
+                        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="19"
+    height="19"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg>
+                    </button>
+                    <nav id="mobile-menu" class="marketing-mobile-menu" aria-label="Mobile navigation" x-cloak x-show="open" x-transition.origin.top x-on:click.outside="open = false" x-on:keydown.escape.window="open = false; $refs.menuTrigger.focus()">
+                        <a class="marketing-nav-link" href="#capabilities" x-on:click="open = false" data-i18n="navProduct">Product</a>
+                        <a class="marketing-nav-link" href="#library" x-on:click="open = false" data-i18n="navSystems">Design systems</a>
+                        <a class="marketing-nav-link" href="http://127.0.0.1:8088/buttons" x-on:click="open = false" data-i18n="navButtons">Button library</a>
+                        <a class="marketing-nav-link" href="http://127.0.0.1:8088/studio" x-on:click="open = false" data-i18n="navStudio">Design Studio</a>
+                        <a class="marketing-nav-link" href="#resources" x-on:click="open = false" data-i18n="navResources">Resources</a>
+                        <a class="marketing-nav-link" href="#pricing" x-on:click="open = false" data-i18n="navPricing">Pricing</a>
+                                                    <a class="marketing-nav-link" href="http://127.0.0.1:8088/login" data-i18n="signIn">Sign in</a>
+                                                                            <a class="ui-button ui-button--primary ui-button--md" href="http://127.0.0.1:8088/register" data-i18n="getStarted">Get started</a>
+                                            </nav>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <section class="marketing-wrap marketing-hero" aria-labelledby="hero-title">
+                <div class="marketing-hero-copy">
+                    <span class="marketing-eyebrow"><span class="marketing-eyebrow-mark" aria-hidden="true"></span><span data-i18n="heroEyebrow">Design engineering, with intent</span></span>
+                    <h1 class="marketing-hero-title" id="hero-title" data-i18n="heroTitle">Great design deserves a system.</h1>
+                    <p data-i18n="heroDescription">Inspect, standardize, and improve digital interfaces with intelligent design systems built for developers and AI.</p>
+                    <div class="marketing-hero-actions">
+                        <a class="ui-button ui-button--primary ui-button--lg" href="#library"><span data-i18n="exploreSystems">Explore Design Systems</span><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a>
+                        <a class="ui-button ui-button--secondary ui-button--lg" href="#platform"><span data-i18n="explorePlatform">Explore the Platform</span></a>
+                    </div>
+                    <span class="marketing-note"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+<span data-i18n="illustrationNote">Product visuals on this page are illustrative. Live scanning and exports are not available.</span></span>
+                </div>
+
+                <div class="marketing-hero-art" role="group" aria-label="Illustrative design system workspace preview" data-i18n-aria="studioPreviewLabel">
+                    <div class="studio-demo">
+                        <div class="studio-demo-bar">
+                            <span class="studio-demo-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                            <span class="studio-demo-label"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" />
+  <path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" />
+</svg>
+<span data-i18n="sampleSystem">Sample system</span></span>
+                        </div>
+                        <div class="studio-demo-grid">
+                            <aside class="studio-demo-rail" aria-label="Sample design system sections" data-i18n-aria="sampleDesignSystemSections">
+                                <div class="studio-demo-rail-group">
+                                    <span class="studio-demo-rail-title" data-i18n="foundationLabel">Foundations</span>
+                                    <span class="studio-demo-rail-item"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>
+<span data-i18n="colorsLabel">Colors</span></span>
+                                    <span class="studio-demo-rail-item"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M12 4v16" />
+  <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" />
+  <path d="M9 20h6" />
+</svg>
+<span data-i18n="typeLabel">Type</span></span>
+                                    <span class="studio-demo-rail-item"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />
+  <path d="M15 3v18" />
+</svg>
+<span data-i18n="spacingLabel">Spacing</span></span>
+                                </div>
+                                <div class="studio-demo-rail-group">
+                                    <span class="studio-demo-rail-title" data-i18n="libraryLabel">Library</span>
+                                    <span class="studio-demo-rail-item"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+  <path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+</svg>
+<span data-i18n="buttonsLabel">Buttons</span></span>
+                                    <span class="studio-demo-rail-item"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6" />
+  <path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" />
+  <path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" />
+  <path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1" />
+  <path d="M9 6v12" />
+</svg>
+<span data-i18n="fieldsLabel">Fields</span></span>
+                                </div>
+                            </aside>
+                            <div class="studio-demo-canvas">
+                                <div class="studio-demo-heading">
+                                    <div><h2 data-i18n="studioTitle">Interface foundations</h2><p data-i18n="studioSubtitle">A small, connected system preview</p></div>
+                                    <span class="studio-demo-label"><span data-i18n="sampleLabel">Sample</span></span>
+                                </div>
+                                <div class="studio-demo-swatches" aria-label="Illustrative palette" data-i18n-aria="illustrativePalette">
+                                    <span class="studio-demo-swatch" style="background:#f8f9f7"></span>
+                                    <span class="studio-demo-swatch" style="background:#e3e5e0"></span>
+                                    <span class="studio-demo-swatch" style="background:#171817"></span>
+                                    <span class="studio-demo-swatch" style="background:#d9fc79"></span>
+                                </div>
+                                <div class="studio-demo-lower">
+                                    <div class="studio-demo-type" lang="en" dir="ltr"><strong>Thoughtful by design.</strong><small>Display / 24px / 1.2</small></div>
+                                    <div class="studio-demo-code" lang="en" dir="ltr" aria-label="Illustrative CSS token example">
+                                        <code>--color-ink: #171817;</code><code>--color-accent: #d9fc79;</code><code>--radius-control: 8px;</code>
+                                    </div>
+                                </div>
+                                <div class="studio-demo-footer"><span data-i18n="conceptPreview">Illustrative interface concept</span><span><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="13"
+    height="13"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analysis-note">
+                        <span class="analysis-note-mark"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="1" />
+  <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+</svg>
+</span>
+                        <span><strong data-i18n="analysisConcept">Analysis concept</strong><span data-i18n="analysisConceptNote">A visual direction only — no page was scanned.</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="marketing-section marketing-section--tint" id="capabilities" aria-labelledby="capabilities-title">
+                <div class="marketing-section-inner">
+                    <header class="marketing-section-heading">
+                        <div><span class="marketing-eyebrow"><span class="marketing-eyebrow-mark" aria-hidden="true"></span><span data-i18n="capabilitiesEyebrow">A more deliberate workflow</span></span><h2 id="capabilities-title" data-i18n="capabilitiesTitle">Clarity for every design decision.</h2></div>
+                        <p data-i18n="capabilitiesIntro">FORMIQ is being shaped around connected foundations: shared language, visible evidence, and implementation context teams can carry forward.</p>
+                    </header>
+                    <div class="marketing-capability-grid">
+                        <article class="marketing-capability"><span class="marketing-capability-icon"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="19"
+    height="19"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+  <circle cx="12" cy="12" r="1" />
+  <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" />
+</svg>
+</span><h3 data-i18n="capInspectTitle">Inspect interfaces</h3><p data-i18n="capInspectBody">A planned way to reason about visual patterns and the evidence behind them.</p></article>
+                        <article class="marketing-capability"><span class="marketing-capability-icon"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="19"
+    height="19"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>
+</span><h3 data-i18n="capSystemTitle">Shape a shared system</h3><p data-i18n="capSystemBody">Bring color, type, spacing, and component decisions into one coherent language.</p></article>
+                        <article class="marketing-capability"><span class="marketing-capability-icon"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="19"
+    height="19"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+  <path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+</svg>
+</span><h3 data-i18n="capReviewTitle">Review components</h3><p data-i18n="capReviewBody">Use local previews to compare states, behavior, and implementation examples.</p></article>
+                        <article class="marketing-capability"><span class="marketing-capability-icon"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="19"
+    height="19"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="m7 11 2-2-2-2" />
+  <path d="M11 13h4" />
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+</svg>
+</span><h3 data-i18n="capHandoffTitle">Prepare clear handoffs</h3><p data-i18n="capHandoffBody">Keep design intent close to code and future developer or AI workflows.</p></article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="marketing-section" id="platform" aria-labelledby="workflow-title">
+                <div class="marketing-section-inner">
+                    <header class="marketing-section-heading">
+                        <div><span class="marketing-eyebrow"><span class="marketing-eyebrow-mark" aria-hidden="true"></span><span data-i18n="workflowEyebrow">Design intelligence workflow</span></span><h2 id="workflow-title" data-i18n="workflowTitle">From observation to shared language.</h2></div>
+                        <p data-i18n="workflowIntro">A clear sequence for turning interface decisions into reusable system knowledge. The steps below describe the product direction; they are not active scan features.</p>
+                    </header>
+                    <div class="workflow-grid">
+                        <article class="workflow-step"><span class="workflow-number">01 / <span data-i18n="workflowStepOneLabel">Observe</span></span><h3 data-i18n="workflowStepOneTitle">Notice the patterns</h3><p data-i18n="workflowStepOneBody">Identify the colors, type, spacing, and component choices that shape an interface.</p></article>
+                        <article class="workflow-step"><span class="workflow-number">02 / <span data-i18n="workflowStepTwoLabel">Organize</span></span><h3 data-i18n="workflowStepTwoTitle">Give decisions a home</h3><p data-i18n="workflowStepTwoBody">Connect related choices in a system teams can understand and refine together.</p></article>
+                        <article class="workflow-step"><span class="workflow-number">03 / <span data-i18n="workflowStepThreeLabel">Apply</span></span><h3 data-i18n="workflowStepThreeTitle">Make implementation clearer</h3><p data-i18n="workflowStepThreeBody">Carry system intent into component previews and future code-ready handoffs.</p></article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="marketing-section marketing-section--tint" id="library" aria-labelledby="library-title">
+                <div class="marketing-section-inner">
+                    <header class="marketing-section-heading">
+                        <div><span class="marketing-eyebrow"><span class="marketing-eyebrow-mark" aria-hidden="true"></span><span data-i18n="libraryEyebrow">System library preview</span></span><h2 id="library-title" data-i18n="libraryTitle">A library built around useful detail.</h2></div>
+                        <p data-i18n="libraryIntro">These are illustrative visual directions, not published products or purchasable design systems.</p>
+                    </header>
+                    <div class="library-preview-grid">
+                        <article class="library-preview-card"><div class="library-preview-art library-preview-art--editorial" aria-hidden="true"><span class="studio-demo-label" data-i18n="illustrativeDirection">Illustrative direction</span><div class="library-preview-lines"><span></span><span></span><span></span></div><div class="library-preview-colors"><span></span><span></span><span></span><span></span></div></div><div class="library-preview-copy"><h3 data-i18n="libraryCardOneTitle">Editorial clarity</h3><p data-i18n="libraryCardOneBody">A calm foundation for content-rich products.</p></div></article>
+                        <article class="library-preview-card"><div class="library-preview-art library-preview-art--technical" aria-hidden="true"><span class="studio-demo-label" data-i18n="illustrativeDirection">Illustrative direction</span><div class="library-preview-lines"><span></span><span></span><span></span></div><div class="library-preview-colors"><span></span><span></span><span></span><span></span></div></div><div class="library-preview-copy"><h3 data-i18n="libraryCardTwoTitle">Technical focus</h3><p data-i18n="libraryCardTwoBody">Structured tokens and compact working surfaces.</p></div></article>
+                        <article class="library-preview-card"><div class="library-preview-art library-preview-art--contrast" aria-hidden="true"><span class="studio-demo-label" data-i18n="illustrativeDirection">Illustrative direction</span><div class="library-preview-lines"><span></span><span></span><span></span></div><div class="library-preview-colors"><span></span><span></span><span></span><span></span></div></div><div class="library-preview-copy"><h3 data-i18n="libraryCardThreeTitle">Quiet contrast</h3><p data-i18n="libraryCardThreeBody">Layered neutral surfaces with selective emphasis.</p></div></article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="marketing-section" id="resources" aria-labelledby="components-title">
+                <div class="marketing-section-inner">
+                    <header class="marketing-section-heading">
+                        <div><span class="marketing-eyebrow"><span class="marketing-eyebrow-mark" aria-hidden="true"></span><span data-i18n="componentsEyebrow">Component practice</span></span><h2 id="components-title" data-i18n="componentsTitle">Try a component in context.</h2></div>
+                        <p data-i18n="componentsIntro">Switch between small local previews to see how a shared system can carry through interface controls and implementation notes.</p>
+                    </header>
+                    <div class="component-demo" x-data="{ activeExample: 'button' }">
+                        <div class="component-demo-copy"><h3 data-i18n="componentDemoTitle">A small, working preview</h3><p data-i18n="componentDemoBody">This local interaction changes the preview only. It does not save data or call a service.</p><a class="marketing-nav-link" href="http://127.0.0.1:8088/__internal/components"><span data-i18n="openComponentReference">Open the component reference</span> <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a></div>
+                        <div class="component-demo-stage">
+                            <div class="component-demo-controls" role="group" aria-label="Choose component preview" data-i18n-aria="componentPreviewChoice">
+                                <button type="button" class="ui-button ui-button--secondary ui-button--sm component-demo-control" x-bind:aria-pressed="(activeExample === 'button').toString()" x-on:click="activeExample = 'button'" data-i18n="buttonExample">Button</button>
+                                <button type="button" class="ui-button ui-button--secondary ui-button--sm component-demo-control" x-bind:aria-pressed="(activeExample === 'field').toString()" x-on:click="activeExample = 'field'" data-i18n="fieldExample">Form field</button>
+                            </div>
+                            <div class="component-demo-preview" x-show="activeExample === 'button'">
+                                <button
+    type="button"
+            class="ui-button ui-button--primary ui-button--md"
+>
+            <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+    
+    <span data-i18n="previewButtonLabel">Continue</span>
+
+    </button>
+                                <span class="text-caption text-ink-muted" data-i18n="previewButtonNote">Primary button · default state</span>
+                            </div>
+                            <div class="component-demo-preview" x-cloak x-show="activeExample === 'field'">
+                                <label class="ui-label" for="demo-email" data-i18n="demoEmailLabel">Email address</label><input class="ui-field" id="demo-email" type="email" placeholder="you@example.com" data-i18n="emailPlaceholder" autocomplete="off">
+                                <span class="text-caption text-ink-muted" data-i18n="previewFieldNote">Form field · focus to inspect</span>
+                            </div>
+                            <pre class="component-demo-code" x-show="activeExample === 'button'" lang="en" dir="ltr"><code>&lt;x-ui.button variant="primary" icon="arrow-up-right"&gt;Continue&lt;/x-ui.button&gt;</code></pre>
+                            <pre class="component-demo-code" x-cloak x-show="activeExample === 'field'" lang="en" dir="ltr"><code>&lt;x-ui.input label="Email address" type="email" /&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="marketing-section marketing-section--dark" aria-labelledby="ai-workflow-title">
+                <div class="marketing-section-inner">
+                    <header class="marketing-section-heading">
+                        <div><span class="marketing-eyebrow"><span class="marketing-eyebrow-mark" aria-hidden="true"></span><span data-i18n="handoffEyebrow">A considered handoff</span></span><h2 id="ai-workflow-title" data-i18n="handoffTitle">Systems that carry context forward.</h2></div>
+                        <p data-i18n="handoffIntro">A planned workflow keeps design choices readable for people and tools. AI connections and export packages are not active in this build.</p>
+                    </header>
+                    <div class="workflow-map" aria-label="Illustrative design system workflow">
+                        <article class="workflow-map-item"><span class="workflow-map-index">01 — <span data-i18n="handoffStepOne">Tokens</span></span><h3 data-i18n="handoffTokenTitle">Name the foundations</h3><p data-i18n="handoffTokenBody">Keep color, type, spacing, and other decisions explicit.</p></article>
+                        <article class="workflow-map-item"><span class="workflow-map-index">02 — <span data-i18n="handoffStepTwo">Components</span></span><h3 data-i18n="handoffComponentTitle">Connect them to use</h3><p data-i18n="handoffComponentBody">Show how shared values appear in real interface patterns.</p></article>
+                        <article class="workflow-map-item"><span class="workflow-map-index">03 — <span data-i18n="handoffStepThree">Context</span></span><h3 data-i18n="handoffContextTitle">Prepare for future tools</h3><p data-i18n="handoffContextBody">Document intent so future exports and AI-assisted work have useful context.</p></article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="marketing-section marketing-section--tint" aria-labelledby="audience-title">
+                <div class="marketing-section-inner">
+                    <header class="marketing-section-heading">
+                        <div><span class="marketing-eyebrow"><span class="marketing-eyebrow-mark" aria-hidden="true"></span><span data-i18n="audienceEyebrow">Made for thoughtful teams</span></span><h2 id="audience-title" data-i18n="audienceTitle">Useful across the people who shape an interface.</h2></div>
+                        <p data-i18n="audienceIntro">A shared system can help teams talk about the same decisions with more precision.</p>
+                    </header>
+                    <div class="use-case-grid">
+                        <article class="use-case-card"><div><span class="marketing-eyebrow" data-i18n="agencyLabel">Agencies and studios</span><h3 class="mt-5" data-i18n="agencyTitle">Keep reviews grounded in clear design intent.</h3></div><p data-i18n="agencyBody">Use a consistent vocabulary to explain patterns, compare direction, and hand off work across client teams.</p></article>
+                        <article class="use-case-card"><div><span class="marketing-eyebrow" data-i18n="developerLabel">Developers and product teams</span><h3 class="mt-5" data-i18n="developerTitle">Bring the system closer to implementation.</h3></div><p data-i18n="developerBody">Keep component behavior, token names, and practical code examples together as the product foundation grows.</p></article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="marketing-section" id="pricing" aria-labelledby="pricing-title">
+                <div class="marketing-section-inner">
+                    <header class="marketing-section-heading">
+                        <div><span class="marketing-eyebrow"><span class="marketing-eyebrow-mark" aria-hidden="true"></span><span data-i18n="pricingEyebrow">Pricing preview</span></span><h2 id="pricing-title" data-i18n="pricingTitle">Thoughtful plans start with a useful product.</h2></div>
+                        <p data-i18n="pricingIntro">Plan names, prices, and paid capabilities are still being defined. There is no checkout or paid service connected to this preview.</p>
+                    </header>
+                    <div class="pricing-preview">
+                        <div><span class="ui-badge ui-badge--accent" data-i18n="pricingStatus">Plans in development</span><h3 class="mt-4" data-i18n="pricingCardTitle">A clear path from first use to team practice.</h3><p data-i18n="pricingCardBody">We will publish plan details when product scope and entitlements are ready. No live pricing is offered yet.</p></div>
+                                                    <a class="ui-button ui-button--secondary ui-button--lg" href="http://127.0.0.1:8088/register"><span data-i18n="previewFoundation">Explore the foundation</span><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon is-directional"
+>
+        <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg>
+</a>
+                                            </div>
+                </div>
+            </section>
+
+            <section class="marketing-section marketing-section--tint" aria-labelledby="faq-title">
+                <div class="marketing-section-inner">
+                    <header class="marketing-section-heading">
+                        <div><span class="marketing-eyebrow"><span class="marketing-eyebrow-mark" aria-hidden="true"></span><span data-i18n="faqEyebrow">Questions, answered plainly</span></span><h2 id="faq-title" data-i18n="faqTitle">What is available today?</h2></div>
+                        <p data-i18n="faqIntro">A straightforward view of the current foundation and what remains under development.</p>
+                    </header>
+                    <div class="faq-list">
+                        <details class="faq-item"><summary data-i18n="faqScanQuestion">Can I scan a website right now?</summary><p data-i18n="faqScanAnswer">No. Live browser scanning and audit results are not implemented or available in this build.</p></details>
+                        <details class="faq-item"><summary data-i18n="faqProductQuestion">What can I use in this foundation?</summary><p data-i18n="faqProductAnswer">You can explore the account starter flow, workspace shell, theme and language controls, and local component reference.</p></details>
+                        <details class="faq-item"><summary data-i18n="faqSystemsQuestion">Are library examples published products?</summary><p data-i18n="faqSystemsAnswer">No. The visual directions here are illustrative previews and cannot be purchased or exported.</p></details>
+                        <details class="faq-item"><summary data-i18n="faqAiQuestion">Are AI features or exports connected?</summary><p data-i18n="faqAiAnswer">No. AI services and design system exports are not active. The workflow section describes a future product direction.</p></details>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="marketing-footer">
+            <div class="marketing-section-inner">
+                <div class="marketing-footer-grid">
+                    <div class="marketing-footer-brand"><a class="app-brand" href="http://127.0.0.1:8088" aria-label="FORMIQ home">
+    <span class="app-brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-current size-5" aria-hidden="true">
+    <path d="M5 4.5h14v4H9v3.25h8v4H9v3.75H5z" fill="currentColor" />
+    <circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" />
+</svg>
+</span>
+    <span class="app-brand-word">FORMIQ</span>
+</a>
+<p data-i18n="footerDescription">FORMIQ is building a considered workspace for design intelligence and design systems.</p></div>
+                    <nav class="marketing-footer-group" aria-label="Product links"><h2 data-i18n="footerProduct">Product</h2><a href="#capabilities" data-i18n="navProduct">Product</a><a href="#library" data-i18n="navSystems">Design systems</a><a href="#pricing" data-i18n="navPricing">Pricing</a></nav>
+                    <nav class="marketing-footer-group" aria-label="Resources"><h2 data-i18n="navResources">Resources</h2><a href="http://127.0.0.1:8088/buttons" data-i18n="navButtons">Button library</a><a href="#resources" data-i18n="componentReferenceLink">Component reference</a><a href="#platform" data-i18n="workflowLink">Workflow</a><a href="#faq-title" data-i18n="footerFaq">FAQ</a></nav>
+                    <nav class="marketing-footer-group" aria-label="Account"><h2 data-i18n="footerAccount">Account</h2>
+                        <a href="http://127.0.0.1:8088/login" data-i18n="signIn">Sign in</a>                        <a href="http://127.0.0.1:8088/register" data-i18n="getStarted">Get started</a>                        <a href="http://127.0.0.1:8088/__internal/components" data-i18n="openComponentReference">Open the component reference</a>                    </nav>
+                </div>
+                <div class="marketing-footer-bottom"><span>© 2026 FORMIQ</span><span data-i18n="footerHonesty">Product previews are illustrative; availability is described on this page.</span></div>
+            </div>
+        </footer>
+
+        <script src="http://127.0.0.1:8088/flux/flux.js?id=e3842fc3" data-navigate-once></script>
+    <!-- Livewire Scripts -->
+<script src="http://127.0.0.1:8088/livewire-394d6574/livewire.js?id=030a0116"   data-csrf="S4jbjREaugt8Rh3CjRAvU5IIacUTkGtpWnoCAd7z" data-module-url="http://127.0.0.1:8088/livewire-394d6574" data-update-uri="http://127.0.0.1:8088/livewire-394d6574/update" data-navigate-once="true"></script>
+</body>
+</html>

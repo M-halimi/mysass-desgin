@@ -1,0 +1,6 @@
+Third-party assets bundled by FORMIQ
+
+- Noto Sans Variable and Noto Sans Arabic Variable, supplied by @fontsource-variable/noto-sans and @fontsource-variable/noto-sans-arabic 5.3.1. Both are licensed under SIL Open Font License 1.1. See OFL-1.1-Noto.txt and OFL-1.1-Noto-Arabic.txt.
+- Lucide SVG icons, supplied by lucide-static 1.88.0 and included as Blade SVG partials. Licensed under ISC. See ISC-Lucide.txt.
+
+Font and icon sources are self-hosted. No runtime request to a third-party font or icon host is required.

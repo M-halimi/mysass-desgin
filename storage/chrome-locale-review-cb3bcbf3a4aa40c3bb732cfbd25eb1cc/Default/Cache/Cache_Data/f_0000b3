@@ -1,0 +1,3240 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-page="buttonCatalog" data-title-i18n="buttonCatalogPageTitle">
+    <head>
+        <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark">
+<meta name="csrf-token" content="S4jbjREaugt8Rh3CjRAvU5IIacUTkGtpWnoCAd7z">
+
+<title>
+    Open-source button library - FORMIQ
+</title>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<script>
+    try {
+        const theme = document.documentElement.dataset.preferredTheme || localStorage.getItem('formiq.theme');
+        const locale = document.documentElement.dataset.preferredLocale || localStorage.getItem('formiq.locale');
+
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+        if (theme === 'light') document.documentElement.classList.remove('dark');
+        if (locale === 'ar' || locale === 'en' || locale === 'fr') {
+            document.documentElement.lang = locale;
+            document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+        }
+    } catch {
+        // Use the server-rendered language and default light theme when storage is blocked.
+    }
+</script>
+
+<script type="module" src="http://[::1]:5173/@vite/client" data-navigate-track="reload"></script><link rel="stylesheet" href="http://[::1]:5173/resources/css/app.css" data-navigate-track="reload" /><script type="module" src="http://[::1]:5173/resources/js/app.js" data-navigate-track="reload"></script>        <meta name="description" content="Browse, preview, and copy more than 1,200 open-source CSS and Tailwind buttons." data-i18n-content="buttonCatalogMetaDescription">
+    </head>
+    <body class="min-h-screen bg-canvas text-ink">
+        <header class="border-b border-line bg-surface">
+            <div class="mx-auto flex max-w-app flex-wrap items-center justify-between gap-4 px-5 py-4 tablet:px-10">
+                <a class="app-brand" href="http://127.0.0.1:8088" data-i18n-aria="homeLogo" aria-label="FORMIQ home">
+    <span class="app-brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="text-current size-5" aria-hidden="true">
+    <path d="M5 4.5h14v4H9v3.25h8v4H9v3.75H5z" fill="currentColor" />
+    <circle cx="18.5" cy="18.5" r="1.5" fill="currentColor" />
+</svg>
+</span>
+    <span class="app-brand-word">FORMIQ</span>
+</a>
+                <nav class="flex flex-wrap items-center gap-2" aria-label="Public navigation" data-i18n-aria="buttonPublicNavigation">
+                    <a class="ui-button ui-button--quiet ui-button--sm" href="http://127.0.0.1:8088" data-i18n="buttonHome">Home</a>
+                    <div x-data="{ open: false }" @keydown.escape.window="open = false; $refs.trigger?.focus()" class="relative inline-flex text-end" data-locale-menu="data-locale-menu">
+    <button x-ref="trigger" type="button" class="ui-button ui-button--secondary ui-button--md" @click="open = ! open; if (open) $nextTick(() => $refs.menu.querySelector('[role=menuitem]:not(:disabled)')?.focus())" :aria-expanded="open.toString()" aria-haspopup="menu"  aria-label="Choose interface language" >
+        <span class="inline-flex items-center gap-2"><svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="m5 8 6 6" />
+  <path d="m4 14 6-6 2-3" />
+  <path d="M2 5h12" />
+  <path d="M7 2h1" />
+  <path d="m22 22-5-10-5 10" />
+  <path d="M14 18h6" />
+</svg>
+<span data-locale-current>EN</span></span>
+    </button>
+
+    <div x-ref="menu" x-cloak x-show="open" x-transition.origin.top @click.outside="open = false" @keydown.escape.stop="open = false; $refs.trigger.focus()" class="ui-menu" role="menu">
+        <button type="button" class="ui-menu-item" role="menuitem" data-locale-choice="en" lang="en" dir="ltr" x-on:click="open = false; $refs.trigger.focus()">English</button>
+                        <button type="button" class="ui-menu-item" role="menuitem" data-locale-choice="fr" lang="fr" dir="ltr" x-on:click="open = false; $refs.trigger.focus()">Français</button>
+                        <button type="button" class="ui-menu-item" role="menuitem" data-locale-choice="ar" lang="ar" dir="rtl" x-on:click="open = false; $refs.trigger.focus()">العربية</button>
+    </div>
+</div>
+                                            <a class="ui-button ui-button--secondary ui-button--sm" href="http://127.0.0.1:8088/login" data-i18n="buttonSignIn">Sign in</a>
+                                    </nav>
+            </div>
+        </header>
+
+        <main class="mx-auto grid w-full max-w-app min-w-0 gap-8 px-5 py-10 tablet:px-10 tablet:py-14">
+            <section class="grid gap-5">
+                <div class="grid max-w-reading gap-4">
+                    <span class="ui-badge ui-badge--accent">
+        <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    focusable="false"
+            aria-hidden="true"
+        class="ui-icon"
+>
+        <path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+  <path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z" />
+  <path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z" />
+</svg>
+ <span data-i18n="buttonCollectionBadge">Open-source collection</span>
+</span>
+                    <h1 class="m-0 text-display font-semibold tracking-tight" data-i18n="buttonCatalogTitle">Buttons for your next website</h1>
+                    <p class="m-0 text-lead text-ink-muted" data-i18n="buttonCatalogIntro">Browse community-made buttons. Preview a style, inspect its source, and copy the code.</p>
+                </div>
+
+                <section class="ui-card p-4">
+    <form method="GET" action="http://127.0.0.1:8088/buttons" class="grid gap-4 tablet:grid-cols-[minmax(0,1fr)_minmax(12rem,0.45fr)_auto] tablet:items-end">
+                        <div class="grid gap-1.5">
+                            <label class="ui-label" for="button-search" data-i18n="buttonSearchLabel">Search buttons</label>
+                            <input class="ui-field" id="button-search" name="q" type="search" value="" placeholder="Name, creator, or tag" data-i18n="buttonSearchPlaceholder" autocomplete="off">
+                        </div>
+                        <div class="grid gap-1.5">
+                            <label class="ui-label" for="button-tag" data-i18n="buttonTagsLabel">Popular tags</label>
+                            <select class="ui-field" id="button-tag" name="tag">
+                                <option value="" data-i18n="buttonAllStyles">All styles</option>
+                                                                    <option value="button" >button</option>
+                                                                    <option value="hover" >hover</option>
+                                                                    <option value="hover effect" >hover effect</option>
+                                                                    <option value="simple" >simple</option>
+                                                                    <option value="animation" >animation</option>
+                                                                    <option value="gradient" >gradient</option>
+                                                                    <option value="icon" >icon</option>
+                                                                    <option value="hover button" >hover button</option>
+                                                                    <option value="animated" >animated</option>
+                                                                    <option value="button hover effect" >button hover effect</option>
+                                                                    <option value="3d button" >3d button</option>
+                                                                    <option value="tailwind" >tailwind</option>
+                                                                    <option value="3d" >3d</option>
+                                                                    <option value="minimalist" >minimalist</option>
+                                                                    <option value="active" >active</option>
+                                                                    <option value="blue" >blue</option>
+                                                                    <option value="neumorphism" >neumorphism</option>
+                                                                    <option value="black" >black</option>
+                                                            </select>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="ui-button ui-button--primary ui-button--md" type="submit" data-i18n="buttonSearchAction">Search</button>
+                                                    </div>
+                    </form>
+</section>
+            </section>
+
+            <section class="grid min-w-0 gap-4" aria-labelledby="button-results-heading">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <h2 class="m-0 text-title font-semibold" id="button-results-heading"><span data-i18n-number="1231">1,231</span> <span data-i18n="buttonCountLabel">buttons</span></h2>
+                        <p class="mb-0 mt-1 text-small text-ink-muted"><span data-i18n="buttonPageLabel">Page</span> 1 <span data-i18n="buttonPageOfLabel">of</span> 52</p>
+                    </div>
+                    <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonCatalogSnapshotLabel">Catalog snapshot:</span> <code>adbd2adde0a2</code></p>
+                </div>
+
+                                    <div class="grid min-w-0 gap-4 tablet:grid-cols-2 wide:grid-cols-3">
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Baboon 7">Afraid Baboon 7</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> portseif</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/portseif/afraid-baboon-7" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/portseif_afraid-baboon-7/preview"
+                                            title="Preview: Afraid Baboon 7"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Baboon 7"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/portseif_afraid-baboon-7.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-portseif_afraid-baboon-7"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-portseif_afraid-baboon-7" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-portseif_afraid-baboon-7" dir="ltr" lang="en"><code>&lt;button&gt;
+  Button
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by portseif - Tags: button */
+button {
+  background-color: #FFFFFF;
+  border: 1px solid rgb(209,213,219);
+  border-radius: .5rem;
+  color: #111827;
+  font-family: ui-sans-serif,system-ui,-apple-system,system-ui,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,&quot;Noto Sans&quot;,sans-serif,&quot;Apple Color Emoji&quot;,&quot;Segoe UI Emoji&quot;,&quot;Segoe UI Symbol&quot;,&quot;Noto Color Emoji&quot;;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  padding: .75rem 1rem;
+  text-align: center;
+  -webkit-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+}
+
+button:hover {
+  background-color: #f9fafb;
+}
+
+button:focus {
+  outline: 2px solid rgba(0,0,0,0.1);
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  -webkit-box-shadow: none;
+  box-shadow: none;
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Dingo 99">Afraid Dingo 99</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> ferlagher</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/ferlagher/afraid-dingo-99" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/ferlagher_afraid-dingo-99/preview"
+                                            title="Preview: Afraid Dingo 99"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Dingo 99"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/ferlagher_afraid-dingo-99.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-ferlagher_afraid-dingo-99"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-ferlagher_afraid-dingo-99" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-ferlagher_afraid-dingo-99" dir="ltr" lang="en"><code>&lt;button&gt;
+    &lt;b&gt;Fold me!&lt;/b&gt;
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by ferlagher - Tags: button */
+button {
+  position: relative;
+  font-size: 1.2em;
+  padding: 0.7em 1.4em;
+  background-color: #BF0426;
+  text-decoration: none;
+  border: none;
+  border-radius: 0.5em;
+  color: #DEDEDE;
+  box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.3);
+}
+
+button::before {
+  position: absolute;
+  content: &#039;&#039;;
+  height: 0;
+  width: 0;
+  top: 0;
+  left: 0;
+  background: linear-gradient(135deg, rgba(33,33,33,1) 0%, rgba(33,33,33,1) 50%, rgba(150,4,31,1) 50%, rgba(191,4,38,1) 60%);
+  border-radius: 0 0 0.5em 0;
+  box-shadow: 0.2em 0.2em 0.2em rgba(0, 0, 0, 0.3);
+  transition: 0.3s;
+}
+
+button:hover::before {
+  width: 1.6em;
+  height: 1.6em;
+}
+
+button:active {
+  box-shadow: 0.2em 0.2em 0.3em rgba(0, 0, 0, 0.3);
+  transform: translate(0.1em, 0.1em);
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Eagle 38">Afraid Eagle 38</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> 0x3ther</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/0x3ther/afraid-eagle-38" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/0x3ther_afraid-eagle-38/preview"
+                                            title="Preview: Afraid Eagle 38"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Eagle 38"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">simple</span></li>
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">social media</span></li>
+                                                                                            <li><span class="ui-badge">hover button</span></li>
+                                                                                            <li><span class="ui-badge">tailwind</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/0x3ther_afraid-eagle-38.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-0x3ther_afraid-eagle-38"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-0x3ther_afraid-eagle-38" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-0x3ther_afraid-eagle-38" dir="ltr" lang="en"><code>&lt;!-- From Uiverse.io by 0x3ther  - Tags: simple, button, social media, hover button, tailwind, tailwindcss --&gt;
+&lt;div class=&quot;flex items-center justify-center h-full&quot;&gt;
+  &lt;button
+    class=&quot;text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg shadow-blue-500/50 dark:shadow-lg dark:shadow-blue-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2&quot;
+    type=&quot;button&quot;
+  &gt;
+    Facebook
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;text-white bg-gradient-to-r from-red-500 via-red-600 to-red-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 shadow-lg shadow-red-500/50 dark:shadow-lg dark:shadow-red-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2&quot;
+    type=&quot;button&quot;
+  &gt;
+    YouTube
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;text-white bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg shadow-blue-400/50 dark:shadow-lg dark:shadow-blue-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2&quot;
+    type=&quot;button&quot;
+  &gt;
+    Twitter
+  &lt;/button&gt;
+  &lt;button
+    class=&quot;text-white bg-gradient-to-r from-pink-500 via-pink-600 to-pink-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-pink-300 dark:focus:ring-pink-800 shadow-lg shadow-pink-500/50 dark:shadow-lg dark:shadow-pink-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 mb-2&quot;
+    type=&quot;button&quot;
+  &gt;
+    Instagram
+  &lt;/button&gt;
+&lt;/div&gt;
+
+
+    </code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Falcon 17">Afraid Falcon 17</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> vinodjangid07</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/vinodjangid07/afraid-falcon-17" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/vinodjangid07_afraid-falcon-17/preview"
+                                            title="Preview: Afraid Falcon 17"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Falcon 17"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">animation</span></li>
+                                                                                            <li><span class="ui-badge">black</span></li>
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">arrow</span></li>
+                                                                                            <li><span class="ui-badge">hover effect</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/vinodjangid07_afraid-falcon-17.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-vinodjangid07_afraid-falcon-17"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-vinodjangid07_afraid-falcon-17" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-vinodjangid07_afraid-falcon-17" dir="ltr" lang="en"><code>&lt;button class=&quot;button&quot;&gt;
+  &lt;svg class=&quot;svgIcon&quot; viewBox=&quot;0 0 384 512&quot;&gt;
+    &lt;path
+      d=&quot;M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z&quot;
+    &gt;&lt;/path&gt;
+  &lt;/svg&gt;
+&lt;/button&gt;
+
+&lt;style&gt;
+/* From Uiverse.io by vinodjangid07  - Tags: animation, black, button, arrow, hover effect, back to top, scroll to top */
+.button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgb(20, 20, 20);
+  border: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 0px 0px 4px rgba(180, 160, 255, 0.253);
+  cursor: pointer;
+  transition-duration: 0.3s;
+  overflow: hidden;
+  position: relative;
+}
+
+.svgIcon {
+  width: 12px;
+  transition-duration: 0.3s;
+}
+
+.svgIcon path {
+  fill: white;
+}
+
+.button:hover {
+  width: 140px;
+  border-radius: 50px;
+  transition-duration: 0.3s;
+  background-color: rgb(181, 160, 255);
+  align-items: center;
+}
+
+.button:hover .svgIcon {
+  /* width: 20px; */
+  transition-duration: 0.3s;
+  transform: translateY(-200%);
+}
+
+.button::before {
+  position: absolute;
+  bottom: -20px;
+  content: &quot;Back to Top&quot;;
+  color: white;
+  /* transition-duration: .3s; */
+  font-size: 0px;
+}
+
+.button:hover::before {
+  font-size: 13px;
+  opacity: 1;
+  bottom: unset;
+  /* transform: translateY(-30px); */
+  transition-duration: 0.3s;
+}
+
+&lt;/style&gt;
+    </code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Fish 22">Afraid Fish 22</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> ArturCodeCraft</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/ArturCodeCraft/afraid-fish-22" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/ArturCodeCraft_afraid-fish-22/preview"
+                                            title="Preview: Afraid Fish 22"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Fish 22"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">scroll</span></li>
+                                                                                            <li><span class="ui-badge">scroll to bottom</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/ArturCodeCraft_afraid-fish-22.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-ArturCodeCraft_afraid-fish-22"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-ArturCodeCraft_afraid-fish-22" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-ArturCodeCraft_afraid-fish-22" dir="ltr" lang="en"><code>&lt;div class=&quot;main__action&quot;&gt;
+  &lt;a class=&quot;main__scroll&quot; href=&quot;#&quot;&gt;
+    &lt;div class=&quot;main__scroll-box&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+  	    &lt;path d=&quot;M0 0h24v24H0z&quot; fill=&quot;none&quot;&gt;&lt;/path&gt;
+  	    &lt;path d=&quot;M11.9997 13.1716L7.04996     8.22186L5.63574 9.63607L11.9997 16L18.3637 9.63607L16.9495 8.22186L11.9997 13.1716Z&quot; fill=&quot;rgba(28,28,30,1)&quot;&gt;
+  	    &lt;/path&gt;
+	  &lt;/svg&gt;
+    &lt;/div&gt;
+
+    &lt;span class=&quot;main__scroll-text&quot;&gt;Scroll&lt;/span&gt;
+  &lt;/a&gt;
+&lt;/div&gt;
+&lt;style&gt;
+/* From Uiverse.io by ArturCodeCraft - Tags: button, scroll, scroll to bottom */
+/* &lt;reset-style&gt; ============================ */
+a {
+  text-decoration: none;
+}
+/* &lt;main-style&gt; ============================ */
+.main__scroll-text {
+  color: rgba(28,28,30,1);
+}
+
+.main__action:hover .main__scroll-box {
+  animation: scroll-down 3s infinite;
+}
+
+/* Animate scroll icon */
+@keyframes scroll-down {
+  0%, 100% {
+    transform: translateY(0rem);
+    opacity: 1;
+  }
+
+  35% {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+
+  70% {
+    transform: translateY(-1rem);
+    opacity: 0;
+  }
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Fox 80">Afraid Fox 80</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> LilaRest</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/LilaRest/afraid-fox-80" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/LilaRest_afraid-fox-80/preview"
+                                            title="Preview: Afraid Fox 80"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Fox 80"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">neumorphism</span></li>
+                                                                                            <li><span class="ui-badge">skeuomorphism</span></li>
+                                                                                            <li><span class="ui-badge">animation</span></li>
+                                                                                            <li><span class="ui-badge">minimalist</span></li>
+                                                                                            <li><span class="ui-badge">social</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/LilaRest_afraid-fox-80.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-LilaRest_afraid-fox-80"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-LilaRest_afraid-fox-80" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-LilaRest_afraid-fox-80" dir="ltr" lang="en"><code>&lt;button&gt;
+  &lt;svg height=&quot;32&quot; width=&quot;32&quot; viewBox=&quot;0 0 24 24&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;path d=&quot;M0 0H24V24H0z&quot; fill=&quot;none&quot;&gt;&lt;/path&gt;&lt;path d=&quot;M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2z&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+  Like
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by LilaRest - Tags: neumorphism, skeuomorphism, animation, minimalist, social, facebook, button, like, heart, realistic */
+button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 25px 20px 22px;
+  box-shadow: rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+  background-color: #e8e8e8;
+  border-color: #ffe2e2;
+  border-style: solid;
+  border-width: 9px;
+  border-radius: 35px;
+  font-size: 25px;
+  font-weight: 900;
+  color: rgb(134, 124, 124);
+  font-family: monospace;
+  transition: transform 400ms cubic-bezier(.68,-0.55,.27,2.5), 
+  border-color 400ms ease-in-out,
+  background-color 400ms ease-in-out;
+  word-spacing: -2px;
+}
+
+@keyframes movingBorders {
+  0% {
+    border-color: #fce4e4;
+  }
+
+  50% {
+    border-color: #ffd8d8;
+  }
+
+  90% {
+    border-color: #fce4e4;
+  }
+}
+
+button:hover {
+  background-color: #eee;
+  transform: scale(105%);
+  animation: movingBorders 3s infinite;
+}
+
+button svg {
+  fill: rgb(255, 110, 110);
+  margin-right: 13px;
+}
+
+@keyframes beatingHeart {
+  0% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.15);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.15);
+  }
+
+  60% {
+    transform: scale(1);
+  }
+}
+
+button:hover svg {
+  animation: beatingHeart 1.2s infinite;
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Lion 76">Afraid Lion 76</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> VashonG</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/VashonG/afraid-lion-76" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/VashonG_afraid-lion-76/preview"
+                                            title="Preview: Afraid Lion 76"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Lion 76"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/VashonG_afraid-lion-76.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-VashonG_afraid-lion-76"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-VashonG_afraid-lion-76" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-VashonG_afraid-lion-76" dir="ltr" lang="en"><code>&lt;div class=&quot;relative inline-block w-full py-3 modgp&quot;&gt;
+  &lt;div class=&quot;relative&quot;&gt;
+    &lt;button
+      class=&quot;inline-flex items-center justify-center bg-primary text-sm text-white font-medium rounded-lg enabled:hover:bg-primary-dark enabled:hover:shadow-md enabled:active:bg-primary-dark enabled:focus:bg-primary-dark focus:outline-none px-4 py-2 w-full py-2.5 relative disabled:opacity-50 transition-all&quot;
+      type=&quot;button&quot;
+    &gt;
+      &lt;div class=&quot;w-full flex items-center justify-center&quot;&gt;
+        Let the Magic Begin
+      &lt;/div&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;absolute inset-0 pointer-events-none&quot;&gt;
+    &lt;div
+      id=&quot;style-AQliM&quot;
+      class=&quot;pointer-events-none absolute z-10 animate-magic-sparkle style-AQliM&quot;
+    &gt;
+      &lt;svg
+        style=&quot;filter: drop-shadow(rgb(96, 165, 250) 0px 0px 2px);&quot;
+        fill=&quot;none&quot;
+        viewBox=&quot;0 0 68 68&quot;
+        height=&quot;6&quot;
+        width=&quot;6&quot;
+        class=&quot;animate-spin-slow&quot;
+      &gt;
+        &lt;path
+          fill=&quot;white&quot;
+          d=&quot;M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div
+      id=&quot;style-WCb99&quot;
+      class=&quot;pointer-events-none absolute z-10 animate-magic-sparkle style-WCb99&quot;
+    &gt;
+      &lt;svg
+        style=&quot;filter: drop-shadow(rgb(96, 165, 250) 0px 0px 2px);&quot;
+        fill=&quot;none&quot;
+        viewBox=&quot;0 0 68 68&quot;
+        height=&quot;9&quot;
+        width=&quot;9&quot;
+        class=&quot;animate-spin-slow&quot;
+      &gt;
+        &lt;path
+          fill=&quot;white&quot;
+          d=&quot;M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div
+      id=&quot;style-dBNZV&quot;
+      class=&quot;pointer-events-none absolute z-10 animate-magic-sparkle style-dBNZV&quot;
+    &gt;
+      &lt;svg
+        style=&quot;filter: drop-shadow(rgb(96, 165, 250) 0px 0px 2px);&quot;
+        fill=&quot;none&quot;
+        viewBox=&quot;0 0 68 68&quot;
+        height=&quot;7&quot;
+        width=&quot;7&quot;
+        class=&quot;animate-spin-slow&quot;
+      &gt;
+        &lt;path
+          fill=&quot;white&quot;
+          d=&quot;M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div
+      id=&quot;style-tiisO&quot;
+      class=&quot;pointer-events-none absolute z-10 animate-magic-sparkle style-tiisO&quot;
+    &gt;
+      &lt;svg
+        style=&quot;filter: drop-shadow(rgb(96, 165, 250) 0px 0px 2px);&quot;
+        fill=&quot;none&quot;
+        viewBox=&quot;0 0 68 68&quot;
+        height=&quot;6&quot;
+        width=&quot;6&quot;
+        class=&quot;animate-spin-slow&quot;
+      &gt;
+        &lt;path
+          fill=&quot;white&quot;
+          d=&quot;M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div
+      id=&quot;style-re9B7&quot;
+      class=&quot;pointer-events-none absolute z-10 animate-magic-sparkle style-re9B7&quot;
+    &gt;
+      &lt;svg
+        style=&quot;filter: drop-shadow(rgb(96, 165, 250) 0px 0px 2px);&quot;
+        fill=&quot;none&quot;
+        viewBox=&quot;0 0 68 68&quot;
+        height=&quot;9&quot;
+        width=&quot;9&quot;
+        class=&quot;animate-spin-slow&quot;
+      &gt;
+        &lt;path
+          fill=&quot;white&quot;
+          d=&quot;M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div
+      id=&quot;style-BKG4G&quot;
+      class=&quot;pointer-events-none absolute z-10 animate-magic-sparkle style-BKG4G&quot;
+    &gt;
+      &lt;svg
+        style=&quot;filter: drop-shadow(rgb(96, 165, 250) 0px 0px 2px);&quot;
+        fill=&quot;none&quot;
+        viewBox=&quot;0 0 68 68&quot;
+        height=&quot;5&quot;
+        width=&quot;5&quot;
+        class=&quot;animate-spin-slow&quot;
+      &gt;
+        &lt;path
+          fill=&quot;white&quot;
+          d=&quot;M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div
+      id=&quot;style-NaoVe&quot;
+      class=&quot;pointer-events-none absolute z-10 animate-magic-sparkle style-NaoVe&quot;
+    &gt;
+      &lt;svg
+        style=&quot;filter: drop-shadow(rgb(96, 165, 250) 0px 0px 2px);&quot;
+        fill=&quot;none&quot;
+        viewBox=&quot;0 0 68 68&quot;
+        height=&quot;6&quot;
+        width=&quot;6&quot;
+        class=&quot;animate-spin-slow&quot;
+      &gt;
+        &lt;path
+          fill=&quot;white&quot;
+          d=&quot;M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div
+      id=&quot;style-pwIlv&quot;
+      class=&quot;pointer-events-none absolute z-10 animate-magic-sparkle style-pwIlv&quot;
+    &gt;
+      &lt;svg
+        style=&quot;filter: drop-shadow(rgb(96, 165, 250) 0px 0px 2px);&quot;
+        fill=&quot;none&quot;
+        viewBox=&quot;0 0 68 68&quot;
+        height=&quot;9&quot;
+        width=&quot;9&quot;
+        class=&quot;animate-spin-slow&quot;
+      &gt;
+        &lt;path
+          fill=&quot;white&quot;
+          d=&quot;M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div
+      id=&quot;style-QmcAd&quot;
+      class=&quot;pointer-events-none absolute z-10 animate-magic-sparkle style-QmcAd&quot;
+    &gt;
+      &lt;svg
+        style=&quot;filter: drop-shadow(rgb(96, 165, 250) 0px 0px 2px);&quot;
+        fill=&quot;none&quot;
+        viewBox=&quot;0 0 68 68&quot;
+        height=&quot;5&quot;
+        width=&quot;5&quot;
+        class=&quot;animate-spin-slow&quot;
+      &gt;
+        &lt;path
+          fill=&quot;white&quot;
+          d=&quot;M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div
+      id=&quot;style-VG2eL&quot;
+      class=&quot;pointer-events-none absolute z-10 animate-magic-sparkle style-VG2eL&quot;
+    &gt;
+      &lt;svg
+        style=&quot;filter: drop-shadow(rgb(96, 165, 250) 0px 0px 2px);&quot;
+        fill=&quot;none&quot;
+        viewBox=&quot;0 0 68 68&quot;
+        height=&quot;9&quot;
+        width=&quot;9&quot;
+        class=&quot;animate-spin-slow&quot;
+      &gt;
+        &lt;path
+          fill=&quot;white&quot;
+          d=&quot;M26.5 25.5C19.0043 33.3697 0 34 0 34C0 34 19.1013 35.3684 26.5 43.5C33.234 50.901 34 68 34 68C34 68 36.9884 50.7065 44.5 43.5C51.6431 36.647 68 34 68 34C68 34 51.6947 32.0939 44.5 25.5C36.5605 18.2235 34 0 34 0C34 0 33.6591 17.9837 26.5 25.5Z&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+/* From Uiverse.io by VashonG  - Tags: button */
+.relative {
+  position: relative;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+:backdrop {
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.inset-0 {
+  inset: 0;
+}
+
+button {
+  font-family: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-size: 100%;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  width: 250px !important;
+  border: none;
+}
+
+button {
+  text-transform: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.inline-flex {
+  display: inline-flex;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.bg-primary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(36 118 251 / var(--tw-bg-opacity));
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity));
+}
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.15s;
+}
+
+#style-AQliM.style-AQliM {
+  top: 1%;
+  left: 99%;
+}
+#style-WCb99.style-WCb99 {
+  top: 7%;
+  left: 1%;
+}
+#style-dBNZV.style-dBNZV {
+  top: 93%;
+  left: 23%;
+}
+#style-tiisO.style-tiisO {
+  top: 43%;
+  left: 15%;
+}
+#style-re9B7.style-re9B7 {
+  top: 93%;
+  left: 9%;
+}
+#style-BKG4G.style-BKG4G {
+  top: 21%;
+  left: 88%;
+}
+#style-NaoVe.style-NaoVe {
+  top: 99%;
+  left: 95%;
+}
+#style-pwIlv.style-pwIlv {
+  top: 64%;
+  left: 99%;
+}
+#style-QmcAd.style-QmcAd {
+  top: 14%;
+  left: 45%;
+}
+#style-VG2eL.style-VG2eL {
+  top: 2%;
+  left: 48%;
+}
+
+/* Keyframes for sparkle animation */
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Add animation to sparkle elements */
+.animate-magic-sparkle {
+  animation: sparkle 2s infinite;
+}
+
+.style-AQliM {
+  animation-delay: 0.5s;
+}
+.style-WCb99 {
+  animation-delay: 0.33s;
+}
+.style-dBNZV {
+  animation-delay: 0.6s;
+}
+.style-tiisO {
+  animation-delay: 0.9s;
+}
+.style-re9B7 {
+  animation-delay: 1.2s;
+}
+.style-BKG4G {
+  animation-delay: 1.5s;
+}
+.style-NaoVe {
+  animation-delay: 1.8s;
+}
+.style-pwIlv {
+  animation-delay: 1.9s;
+}
+.style-QmcAd {
+  animation-delay: 1.4s;
+}
+.style-VG2eL {
+  animation-delay: 1.7s;
+}
+
+&lt;/style&gt;
+    </code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Lizard 67">Afraid Lizard 67</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> menezes11</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/menezes11/afraid-lizard-67" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/menezes11_afraid-lizard-67/preview"
+                                            title="Preview: Afraid Lizard 67"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Lizard 67"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/menezes11_afraid-lizard-67.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-menezes11_afraid-lizard-67"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-menezes11_afraid-lizard-67" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-menezes11_afraid-lizard-67" dir="ltr" lang="en"><code>&lt;button&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt;
+  &lt;span&gt;&lt;/span&gt; Hover me
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by menezes11 - Tags: button */
+button {
+ position: relative;
+ padding: 1em 1.8em;
+ outline: none;
+ border: 1px solid #303030;
+ background: #212121;
+ color: #ae00ff;
+ text-transform: uppercase;
+ letter-spacing: 2px;
+ font-size: 15px;
+ overflow: hidden;
+ transition: 0.2s;
+ border-radius: 20px;
+ cursor: pointer;
+ font-weight: bold;
+}
+
+button:hover {
+ box-shadow: 0 0 10px #ae00ff, 0 0 25px #001eff, 0 0 50px #ae00ff;
+ transition-delay: 0.6s;
+}
+
+button span {
+ position: absolute;
+}
+
+button span:nth-child(1) {
+ top: 0;
+ left: -100%;
+ width: 100%;
+ height: 2px;
+ background: linear-gradient(90deg, transparent, #ae00ff);
+}
+
+button:hover span:nth-child(1) {
+ left: 100%;
+ transition: 0.7s;
+}
+
+button span:nth-child(3) {
+ bottom: 0;
+ right: -100%;
+ width: 100%;
+ height: 2px;
+ background: linear-gradient(90deg, transparent, #001eff);
+}
+
+button:hover span:nth-child(3) {
+ right: 100%;
+ transition: 0.7s;
+ transition-delay: 0.35s;
+}
+
+button span:nth-child(2) {
+ top: -100%;
+ right: 0;
+ width: 2px;
+ height: 100%;
+ background: linear-gradient(180deg, transparent, #ae00ff);
+}
+
+button:hover span:nth-child(2) {
+ top: 100%;
+ transition: 0.7s;
+ transition-delay: 0.17s;
+}
+
+button span:nth-child(4) {
+ bottom: -100%;
+ left: 0;
+ width: 2px;
+ height: 100%;
+ background: linear-gradient(360deg, transparent, #001eff);
+}
+
+button:hover span:nth-child(4) {
+ bottom: 100%;
+ transition: 0.7s;
+ transition-delay: 0.52s;
+}
+
+button:active {
+ background: #ae00af;
+ background: linear-gradient(to top right, #ae00af, #001eff);
+ color: #bfbfbf;
+ box-shadow: 0 0 8px #ae00ff, 0 0 8px #001eff, 0 0 8px #ae00ff;
+ transition: 0.1s;
+}
+
+button:active span:nth-child(1) 
+span:nth-child(2) 
+span:nth-child(2) 
+span:nth-child(2) {
+ transition: none;
+ transition-delay: none;
+}
+
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Monkey 100">Afraid Monkey 100</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> cuatrofender</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/cuatrofender/afraid-monkey-100" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/cuatrofender_afraid-monkey-100/preview"
+                                            title="Preview: Afraid Monkey 100"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Monkey 100"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/cuatrofender_afraid-monkey-100.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-cuatrofender_afraid-monkey-100"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-cuatrofender_afraid-monkey-100" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-cuatrofender_afraid-monkey-100" dir="ltr" lang="en"><code>&lt;button&gt; Hover me.
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by cuatrofender - Tags: button */
+button {
+ border: none;
+ font-family: sans-serif;
+ font-size: 17px;
+ background: transparent;
+ color: #006bb3;
+ border: solid 1px rgba(0, 107, 179, 0.2);
+ padding: 10px;
+ border-radius: 4px;
+ transition-duration: 0.2s;
+}
+
+button:before {
+ content: &quot;»&quot;;
+ opacity: 0;
+ margin-left: -15px;
+ transition-duration: 0.2s;
+}
+
+button:hover:before {
+ margin-left: 0px;
+ opacity: 1;
+}
+
+button:hover {
+ color: black;
+ background: rgba(0, 0, 0, 0.02);
+ border: solid 1px gainsboro;
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Owl 82">Afraid Owl 82</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> sherghan7</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/sherghan7/afraid-owl-82" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/sherghan7_afraid-owl-82/preview"
+                                            title="Preview: Afraid Owl 82"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Owl 82"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/sherghan7_afraid-owl-82.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-sherghan7_afraid-owl-82"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-sherghan7_afraid-owl-82" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-sherghan7_afraid-owl-82" dir="ltr" lang="en"><code>&lt;button&gt;
+    Button
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by sherghan7 - Tags: button */
+button {
+  min-width: 120px;
+  background: #000;
+  color: #EEEEEE;
+  height: 40px;
+  margin: 10px;
+  border: none;
+  border-radius: 0 !important;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease-in-out;
+}
+
+button:hover {
+  box-shadow: #EEEEEE 0px 0px 0px 11px, #161616 0px 0px 0px 10px;
+  background: #000;
+  color: #EEEEEE;
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Rabbit 12">Afraid Rabbit 12</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> SelfMadeSystem</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/SelfMadeSystem/afraid-rabbit-12" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/SelfMadeSystem_afraid-rabbit-12/preview"
+                                            title="Preview: Afraid Rabbit 12"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Rabbit 12"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">ripple</span></li>
+                                                                                            <li><span class="ui-badge">animated</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/SelfMadeSystem_afraid-rabbit-12.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-SelfMadeSystem_afraid-rabbit-12"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-SelfMadeSystem_afraid-rabbit-12" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-SelfMadeSystem_afraid-rabbit-12" dir="ltr" lang="en"><code>&lt;button class=&quot;btn&quot;&gt;
+  &lt;span&gt;Border ripple&lt;/span&gt;
+  &lt;div class=&quot;ripple-container&quot;&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+    &lt;span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by SelfMadeSystem - Tags: button, ripple, animated */
+/* Note the transparent background :) */
+.btn {
+  border-radius: 0.5em;
+  font-size: larger;
+  height: 3em;
+  width: 8em;
+  position: relative;
+  border: none;
+  background-color: transparent;
+  isolation: isolate;
+}
+
+.btn &gt; span {
+  position: relative;
+  pointer-events: none;
+}
+
+.ripple-container {
+  position: absolute;
+  inset: -0.3em;
+  display: grid;
+  grid-template-columns: repeat(16, 0.5em);
+  border-radius: 0.8em;
+  padding: 0.3em;
+  mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+  /* I forgor that I need the two mask composites because of firefoxxxxxx */
+  mask-composite: exclude;
+  mask-composite: xor;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+  -webkit-mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  overflow: hidden;
+}
+
+.ripple-container &gt; span {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ripple-container &gt; span::after {
+  content: &quot;&quot;;
+  pointer-events: none;
+  position: absolute;
+  background-color: hsl(218, 68%, 65%);
+  transition: width 0.5s ease-out, height 0.5s ease-out, opacity 1s;
+  width: 18em;
+  height: 18em;
+  opacity: 0;
+  border-radius: 999em;
+}
+
+.ripple-container &gt; span:active::after {
+  transition: 0s;
+  width: 0em;
+  height: 0em;
+  opacity: 1;
+}
+
+.ripple-container::before {
+  content: &quot;&quot;;
+  pointer-events: none;
+  position: absolute;
+  background-color: hsla(218, 68%, 65%, 0.5);
+  width: 13em;
+  height: 13em;
+  border-radius: 999em;
+  transition: transform 0.25s ease-out;
+  transform: translate(-25%, -25%) scale(0);
+}
+
+.ripple-container:hover::before {
+  transform: translate(-25%, -25%) scale(1);
+}
+
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Skunk 10">Afraid Skunk 10</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> mrhyddenn</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/mrhyddenn/afraid-skunk-10" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/mrhyddenn_afraid-skunk-10/preview"
+                                            title="Preview: Afraid Skunk 10"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Skunk 10"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/mrhyddenn_afraid-skunk-10.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-mrhyddenn_afraid-skunk-10"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-mrhyddenn_afraid-skunk-10" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-mrhyddenn_afraid-skunk-10" dir="ltr" lang="en"><code>&lt;button&gt;
+    &lt;span&gt;Button&lt;/span&gt;
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by mrhyddenn - Tags: button */
+button {
+  background: #fff;
+  border: none;
+  padding: 10px 20px;
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  width: 120px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: skew(-21deg);
+}
+
+span {
+  display: inline-block;
+  transform: skew(21deg);
+}
+
+button::before {
+  content: &#039;&#039;;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  left: 0;
+  background: rgb(20, 20, 20);
+  opacity: 0;
+  z-index: -1;
+  transition: all 0.5s;
+}
+
+button:hover {
+  color: #fff;
+}
+
+button:hover::before {
+  left: 0;
+  right: 0;
+  opacity: 1;
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Squid 51">Afraid Squid 51</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> andrew-demchenk0</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/andrew-demchenk0/afraid-squid-51" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/andrew-demchenk0_afraid-squid-51/preview"
+                                            title="Preview: Afraid Squid 51"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Squid 51"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">animation</span></li>
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">arrow</span></li>
+                                                                                            <li><span class="ui-badge">submit</span></li>
+                                                                                            <li><span class="ui-badge">confirm</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/andrew-demchenk0_afraid-squid-51.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-andrew-demchenk0_afraid-squid-51"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-andrew-demchenk0_afraid-squid-51" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-andrew-demchenk0_afraid-squid-51" dir="ltr" lang="en"><code>&lt;button class=&quot;button&quot;&gt;
+  Let`s go →
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by andrew-demchenk0 - Tags: animation, button, arrow, submit, confirm */
+.button {
+  --font-color: #323232;
+  --bg-color: #fff;
+  --main-color: #323232;
+  width: 120px;
+  height: 40px;
+  border-radius: 5px;
+  border: 2px solid var(--main-color);
+  background-color: var(--bg-color);
+  box-shadow: 4px 4px var(--main-color);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--font-color);
+  cursor: pointer;
+}
+
+.button:active {
+  box-shadow: 0px 0px var(--main-color);
+  transform: translate(3px, 3px);
+}
+
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Stingray 79">Afraid Stingray 79</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> Vaperene</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/Vaperene/afraid-stingray-79" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/Vaperene_afraid-stingray-79/preview"
+                                            title="Preview: Afraid Stingray 79"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Stingray 79"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">simple</span></li>
+                                                                                            <li><span class="ui-badge">material design</span></li>
+                                                                                            <li><span class="ui-badge">neumorphism</span></li>
+                                                                                            <li><span class="ui-badge">icon</span></li>
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/Vaperene_afraid-stingray-79.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-Vaperene_afraid-stingray-79"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-Vaperene_afraid-stingray-79" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-Vaperene_afraid-stingray-79" dir="ltr" lang="en"><code>&lt;button class=&quot;send-message-button&quot;&gt;
+  &lt;div class=&quot;send-message-content&quot;&gt;
+    &lt;svg
+      height=&quot;24&quot;
+      width=&quot;24&quot;
+      viewBox=&quot;0 0 23.19 19.89&quot;
+      xmlns=&quot;http://www.w3.org/2000/svg&quot;
+    &gt;
+      &lt;path
+        d=&quot;M0,19.89l23.19-9.95L0,0v7.74l16.58,2.21L0,12.16v7.74Z&quot;
+        fill=&quot;#ccc&quot;
+      &gt;&lt;/path&gt;
+      &lt;path
+        d=&quot;M.42,19.53l22.36-9.59L.42.36v7.46l15.98,2.13L.42,12.08v7.46Z&quot;
+        fill=&quot;#fff&quot;
+      &gt;&lt;/path&gt;
+      &lt;path
+        d=&quot;M1.1,18.95l20.99-9L1.1.95v7l15,2L1.1,11.95v7Z&quot;
+        fill=&quot;#000&quot;
+      &gt;&lt;/path&gt;
+    &lt;/svg&gt;
+    &lt;span&gt;Send Message&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/button&gt;
+
+&lt;style&gt;
+/* From Uiverse.io by Vaperene  - Tags: simple, material design, neumorphism, icon, button, #button, button hover effect , 2d button */
+.send-message-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3f3f300;
+  border: 2px solid #a5a5a500;
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.5s, border-color 0.4s,
+    padding 0.3s;
+}
+
+.send-message-button:hover {
+  background-image: linear-gradient(59deg, #f3f3f3, #d7d6d6c0);
+  border-color: #e9e9e9;
+}
+
+.send-message-button:active {
+}
+
+.send-message-content {
+  display: inline-flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 25px;
+  padding: 8px 16px;
+  box-shadow: 1px 3px 3px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.3s;
+}
+
+.send-message-button:active .send-message-content {
+  box-shadow: inset 2px 2px 2px 2px rgba(0, 0, 0, 0.3);
+}
+
+.send-message-content svg {
+  margin-right: 10px;
+  fill: #1d0c0c;
+  transition: fill 0.3s;
+}
+
+.send-message-content span {
+  font-size: 16px;
+  font-weight: bold;
+  color: #000;
+  transition: color 0.3s;
+}
+
+.send-message-button:hover .send-message-content span {
+  color: #1d0c0c;
+}
+
+&lt;/style&gt;
+    </code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Wombat 15">Afraid Wombat 15</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> vinodjangid07</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/vinodjangid07/afraid-wombat-15" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/vinodjangid07_afraid-wombat-15/preview"
+                                            title="Preview: Afraid Wombat 15"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Wombat 15"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">tooltip</span></li>
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">hover effect</span></li>
+                                                                                            <li><span class="ui-badge">fullscreen</span></li>
+                                                                                            <li><span class="ui-badge">full window</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/vinodjangid07_afraid-wombat-15.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-vinodjangid07_afraid-wombat-15"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-vinodjangid07_afraid-wombat-15" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-vinodjangid07_afraid-wombat-15" dir="ltr" lang="en"><code>&lt;button class=&quot;fullscreen-btn&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 448 512&quot; height=&quot;1em&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+    &lt;path
+      d=&quot;M32 32C14.3 32 0 46.3 0 64v96c0 17.7 14.3 32 32 32s32-14.3 32-32V96h64c17.7 0 32-14.3 32-32s-14.3-32-32-32H32zM64 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v96c0 17.7 14.3 32 32 32h96c17.7 0 32-14.3 32-32s-14.3-32-32-32H64V352zM320 32c-17.7 0-32 14.3-32 32s14.3 32 32 32h64v64c0 17.7 14.3 32 32 32s32-14.3 32-32V64c0-17.7-14.3-32-32-32H320zM448 352c0-17.7-14.3-32-32-32s-32 14.3-32 32v64H320c-17.7 0-32 14.3-32 32s14.3 32 32 32h96c17.7 0 32-14.3 32-32V352z&quot;
+    &gt;&lt;/path&gt;
+  &lt;/svg&gt;
+  &lt;span class=&quot;tooltip&quot;&gt;Fullscreen&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;style&gt;
+/* From Uiverse.io by vinodjangid07  - Tags: tooltip, button, hover effect, fullscreen, full window */
+.fullscreen-btn {
+  width: 25px;
+  height: 25px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.fullscreen-btn svg {
+  height: 100%;
+}
+.fullscreen-btn:hover {
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+}
+.tooltip {
+  position: absolute;
+  top: -40px;
+  background-color: rgba(0, 0, 0, 0.753);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.8em;
+  transition: all 0.3s;
+  opacity: 0;
+}
+.fullscreen-btn:hover .tooltip {
+  transform: translateY(2.5px);
+  opacity: 1;
+}
+
+&lt;/style&gt;
+    </code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Afraid Yak 30">Afraid Yak 30</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> satyamchaudharydev</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/satyamchaudharydev/afraid-yak-30" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/satyamchaudharydev_afraid-yak-30/preview"
+                                            title="Preview: Afraid Yak 30"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Afraid Yak 30"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">download</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/satyamchaudharydev_afraid-yak-30.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-satyamchaudharydev_afraid-yak-30"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-satyamchaudharydev_afraid-yak-30" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-satyamchaudharydev_afraid-yak-30" dir="ltr" lang="en"><code>&lt;div class=&quot;button&quot; data-tooltip=&quot;Size: 20Mb&quot;&gt;
+&lt;div class=&quot;button-wrapper&quot;&gt;
+  &lt;div class=&quot;text&quot;&gt;Download&lt;/div&gt;
+    &lt;span class=&quot;icon&quot;&gt;
+      &lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; aria-hidden=&quot;true&quot; role=&quot;img&quot; width=&quot;2em&quot; height=&quot;2em&quot; preserveAspectRatio=&quot;xMidYMid meet&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; d=&quot;M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17&quot;&gt;&lt;/path&gt;&lt;/svg&gt;
+    &lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;style&gt;
+/* From Uiverse.io by satyamchaudharydev - Tags: button, download */
+.button {
+  --width: 100px;
+  --height: 35px;
+  --tooltip-height: 35px;
+  --tooltip-width: 90px;
+  --gap-between-tooltip-to-button: 18px;
+  --button-color: #1163ff;
+  --tooltip-color: #fff;
+  width: var(--width);
+  height: var(--height);
+  background: var(--button-color);
+  position: relative;
+  text-align: center;
+  border-radius: 0.45em;
+  font-family: &quot;Arial&quot;;
+  transition: background 0.3s;
+}
+
+.button::before {
+  position: absolute;
+  content: attr(data-tooltip);
+  width: var(--tooltip-width);
+  height: var(--tooltip-height);
+  background-color: var(--tooltip-color);
+  font-size: 0.9rem;
+  color: #111;
+  border-radius: .25em;
+  line-height: var(--tooltip-height);
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) + 10px);
+  left: calc(50% - var(--tooltip-width) / 2);
+}
+
+.button::after {
+  position: absolute;
+  content: &#039;&#039;;
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-top-color: var(--tooltip-color);
+  left: calc(50% - 10px);
+  bottom: calc(100% + var(--gap-between-tooltip-to-button) - 10px);
+}
+
+.button::after,.button::before {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s;
+}
+
+.text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-wrapper,.text,.icon {
+  overflow: hidden;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  color: #fff;
+}
+
+.text {
+  top: 0
+}
+
+.text,.icon {
+  transition: top 0.5s;
+}
+
+.icon {
+  color: #fff;
+  top: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.button:hover {
+  background: #6c18ff;
+}
+
+.button:hover .text {
+  top: -100%;
+}
+
+.button:hover .icon {
+  top: 0;
+}
+
+.button:hover:before,.button:hover:after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.button:hover:after {
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) - 20px);
+}
+
+.button:hover:before {
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button));
+}
+
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Ancient Eel 92">Ancient Eel 92</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> rrr63</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/rrr63/ancient-eel-92" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/rrr63_ancient-eel-92/preview"
+                                            title="Preview: Ancient Eel 92"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Ancient Eel 92"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">hover</span></li>
+                                                                                            <li><span class="ui-badge">scale</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/rrr63_ancient-eel-92.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-rrr63_ancient-eel-92"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-rrr63_ancient-eel-92" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-rrr63_ancient-eel-92" dir="ltr" lang="en"><code>&lt;button class=&quot;button&quot;&gt;
+  Click here ..
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by rrr63 - Tags: button, hover, scale */
+.button {
+  padding: 10px 35px;
+  background-color: #EBF5EE;
+  font-weight: bolder;
+  border: 0px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 5px;
+  transition: all .2s ease-in-out .1s;
+}
+
+.button:hover {
+  background-color: #EBF5EE;
+  transform: scale(1.2) rotate(5deg);
+}
+
+.button:before {
+  content: &#039;&#039;;
+  position: absolute;
+  background-color: #78A1BB;
+  height: 180%;
+  top: -30%;
+  left: -40%;
+  transform: rotateZ(20deg);
+  width: 40px;
+  transition: left .2s ease-in-out, left 0s;
+}
+
+.button:after {
+  content: &#039;&#039;;
+  position: absolute;
+  background-color: #283044;
+  height: 180%;
+  top: -30%;
+  left: -40%;
+  transform: translateX(-40px) rotateZ(20deg);
+  width: 40px;
+  transition: left .2s ease-in-out, left 0s;
+}
+
+.button:hover:after {
+  left: 150%;
+  transition: left .3s ease-in-out;
+}
+
+.button:hover:before {
+  left: 150%;
+  transition: left .3s ease-in-out;
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Ancient Elephant 87">Ancient Elephant 87</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> gharsh11032000</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/gharsh11032000/ancient-elephant-87" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/gharsh11032000_ancient-elephant-87/preview"
+                                            title="Preview: Ancient Elephant 87"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Ancient Elephant 87"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">hover effect</span></li>
+                                                                                            <li><span class="ui-badge">hoverme</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/gharsh11032000_ancient-elephant-87.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-gharsh11032000_ancient-elephant-87"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-gharsh11032000_ancient-elephant-87" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-gharsh11032000_ancient-elephant-87" dir="ltr" lang="en"><code>&lt;button class=&quot;button&quot;&gt;
+  &lt;span&gt;Hover me&lt;/span&gt;
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by gharsh11032000 - Tags: button, hover effect, hoverme */
+.button {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 15px 30px;
+  display: block;
+  background-color: transparent;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+}
+
+.button span {
+  background: linear-gradient(-45deg, #63A4FF 0%, #83EAF1 100% );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.button:hover span {
+  -webkit-text-fill-color: white;
+}
+
+.button::before {
+  position: absolute;
+  content: &quot;&quot;;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleY(2);
+  border: 3px solid;
+  border-image: linear-gradient(-45deg, #63A4FF 0%, #83EAF1 100% );
+  border-image-slice: 1;
+  border-width: 2px 0 2px 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+  z-index: -1;
+}
+
+.button:hover::before {
+  transform: scaleY(0);
+  opacity: 1;
+}
+
+.button::after {
+  position: absolute;
+  content: &quot;&quot;;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(-45deg, #63A4FF 0%, #83EAF1 100% );
+  transform: scale(0);
+  pointer-events: none;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+  z-index: -1;
+}
+
+.button:hover::after {
+  transform: scaleY(1);
+}
+
+.button:active {
+  scale: 0.90;
+}
+
+
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Ancient Emu 61">Ancient Emu 61</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> Galahhad</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/Galahhad/ancient-emu-61" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/Galahhad_ancient-emu-61/preview"
+                                            title="Preview: Ancient Emu 61"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Ancient Emu 61"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">glitch</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/Galahhad_ancient-emu-61.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-Galahhad_ancient-emu-61"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-Galahhad_ancient-emu-61" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-Galahhad_ancient-emu-61" dir="ltr" lang="en"><code>&lt;button class=&quot;ui-btn&quot;&gt;
+  &lt;span&gt;
+    Button 
+  &lt;/span&gt;
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by Galahhad - Tags: button, glitch */
+.ui-btn {
+  --btn-default-bg: rgb(41, 41, 41);
+  --btn-padding: 15px 20px;
+  --btn-hover-bg: rgb(51, 51, 51);
+  --btn-transition: .3s;
+  --btn-letter-spacing: .1rem;
+  --btn-animation-duration: 1.2s;
+  --btn-shadow-color: rgba(0, 0, 0, 0.137);
+  --btn-shadow: 0 2px 10px 0 var(--btn-shadow-color);
+  --hover-btn-color: #FAC921;
+  --default-btn-color: #fff;
+  --font-size: 16px;
+  /* 👆 this field should not be empty */
+  --font-weight: 600;
+  --font-family: Menlo,Roboto Mono,monospace;
+  /* 👆 this field should not be empty */
+}
+
+/* button settings 👆 */
+
+.ui-btn {
+  box-sizing: border-box;
+  padding: var(--btn-padding);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--default-btn-color);
+  font: var(--font-weight) var(--font-size) var(--font-family);
+  background: var(--btn-default-bg);
+  border: none;
+  cursor: pointer;
+  transition: var(--btn-transition);
+  overflow: hidden;
+  box-shadow: var(--btn-shadow);
+}
+
+.ui-btn span {
+  letter-spacing: var(--btn-letter-spacing);
+  transition: var(--btn-transition);
+  box-sizing: border-box;
+  position: relative;
+  background: inherit;
+}
+
+.ui-btn span::before {
+  box-sizing: border-box;
+  position: absolute;
+  content: &quot;&quot;;
+  background: inherit;
+}
+
+.ui-btn:hover, .ui-btn:focus {
+  background: var(--btn-hover-bg);
+}
+
+.ui-btn:hover span, .ui-btn:focus span {
+  color: var(--hover-btn-color);
+}
+
+.ui-btn:hover span::before, .ui-btn:focus span::before {
+  animation: chitchat linear both var(--btn-animation-duration);
+}
+
+@keyframes chitchat {
+  0% {
+    content: &quot;#&quot;;
+  }
+
+  5% {
+    content: &quot;.&quot;;
+  }
+
+  10% {
+    content: &quot;^{&quot;;
+  }
+
+  15% {
+    content: &quot;-!&quot;;
+  }
+
+  20% {
+    content: &quot;#$_&quot;;
+  }
+
+  25% {
+    content: &quot;№:0&quot;;
+  }
+
+  30% {
+    content: &quot;#{+.&quot;;
+  }
+
+  35% {
+    content: &quot;@}-?&quot;;
+  }
+
+  40% {
+    content: &quot;?{4@%&quot;;
+  }
+
+  45% {
+    content: &quot;=.,^!&quot;;
+  }
+
+  50% {
+    content: &quot;?2@%&quot;;
+  }
+
+  55% {
+    content: &quot;\;1}]&quot;;
+  }
+
+  60% {
+    content: &quot;?{%:%&quot;;
+    right: 0;
+  }
+
+  65% {
+    content: &quot;|{f[4&quot;;
+    right: 0;
+  }
+
+  70% {
+    content: &quot;{4%0%&quot;;
+    right: 0;
+  }
+
+  75% {
+    content: &quot;&#039;1_0&lt;&quot;;
+    right: 0;
+  }
+
+  80% {
+    content: &quot;{0%&quot;;
+    right: 0;
+  }
+
+  85% {
+    content: &quot;]&gt;&#039;&quot;;
+    right: 0;
+  }
+
+  90% {
+    content: &quot;4&quot;;
+    right: 0;
+  }
+
+  95% {
+    content: &quot;2&quot;;
+    right: 0;
+  }
+
+  100% {
+    content: &quot;&quot;;
+    right: 0;
+  }
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Ancient Goose 30">Ancient Goose 30</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> mobinkakei</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/mobinkakei/ancient-goose-30" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/mobinkakei_ancient-goose-30/preview"
+                                            title="Preview: Ancient Goose 30"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Ancient Goose 30"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/mobinkakei_ancient-goose-30.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-mobinkakei_ancient-goose-30"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-mobinkakei_ancient-goose-30" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-mobinkakei_ancient-goose-30" dir="ltr" lang="en"><code>&lt;button class=&quot;btn&quot;&gt;
+    &lt;span class=&quot;btn-text-one&quot;&gt;Hover me&lt;/span&gt;
+    &lt;span class=&quot;btn-text-two&quot;&gt;Great!&lt;/span&gt;
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by mobinkakei - Tags: button */
+.btn {
+  width: 140px;
+  height: 50px;
+  background: linear-gradient(to top, #00154c, #12376e, #23487f);
+  color: #fff;
+  border-radius: 50px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.btn span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: top 0.5s;
+}
+
+.btn-text-one {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.btn-text-two {
+  position: absolute;
+  width: 100%;
+  top: 150%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.btn:hover .btn-text-one {
+  top: -100%;
+}
+
+.btn:hover .btn-text-two {
+  top: 50%;
+}
+
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Ancient Ladybug 46">Ancient Ladybug 46</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> Yatsu68</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/Yatsu68/ancient-ladybug-46" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/Yatsu68_ancient-ladybug-46/preview"
+                                            title="Preview: Ancient Ladybug 46"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Ancient Ladybug 46"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/Yatsu68_ancient-ladybug-46.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-Yatsu68_ancient-ladybug-46"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-Yatsu68_ancient-ladybug-46" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-Yatsu68_ancient-ladybug-46" dir="ltr" lang="en"><code>&lt;button&gt;
+    &lt;svg version=&quot;1.1&quot; id=&quot;_x32_&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; xmlns:xlink=&quot;http://www.w3.org/1999/xlink&quot; width=&quot;30px&quot; height=&quot;30px&quot; viewBox=&quot;0 0 512 512&quot; xml:space=&quot;preserve&quot; fill=&quot;#c673d9&quot; transform=&quot;rotate(-35)&quot;&gt;
+        &lt;g id=&quot;SVGRepo_bgCarrier&quot; stroke-width=&quot;0&quot;&gt;&lt;/g&gt;
+        &lt;g id=&quot;SVGRepo_tracerCarrier&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;/g&gt;
+        &lt;g id=&quot;SVGRepo_iconCarrier&quot;&gt;
+          
+          &lt;g&gt;
+            &lt;polygon class=&quot;st0&quot; points=&quot;154.219,205.188 166.219,335.031 110.922,405.563 96.406,296.563&quot;&gt;&lt;/polygon&gt;
+            &lt;polygon class=&quot;st0&quot; points=&quot;357.781,205.188 345.766,335.031 401.063,405.563 415.594,296.563&quot;&gt;&lt;/polygon&gt;
+            &lt;path class=&quot;st0&quot; d=&quot;M323.813,62.219C305.125,23.328,275.656,0,256,0s-49.125,23.344-67.813,62.219H323.813z&quot;&gt;&lt;/path&gt;
+            &lt;path class=&quot;st0&quot; d=&quot;M331.328,80.469H180.672c-6.641,19.156-10.594,41.094-10.047,65.188 c1.609,69.063,18.047,190.984,18.047,190.984l122.641-0.016l12,0.016c0,0,16.453-121.938,18.031-190.984 C341.922,121.563,337.969,99.609,331.328,80.469z M256,231.031c-23.578,0-42.688-19.094-42.688-42.672s19.125-42.672,42.688-42.672 s42.672,19.094,42.656,42.672C298.672,211.938,279.563,231.031,256,231.031z&quot;&gt;&lt;/path&gt;
+            &lt;path class=&quot;st0&quot; d=&quot;M429.516,512c-6.109-17.594-22.859-30.219-42.531-30.219c-6.297,0-12.297,1.281-17.766,3.625 c-1.875-20.578-19.188-36.688-40.25-36.688c-3.047,0-6,0.328-8.844,0.969c0.031-0.563,0.031-1.125,0.031-1.688 c0-15.531-12.594-28.125-28.125-28.125c-4.031,0-7.875,0.844-11.344,2.375c-9.734-17.219-12.563-62.156-12.563-62.156h-25.5 c0,0-3.266,49.344-14.813,65.688c-2.688-1.094-5.656-1.688-8.75-1.688c-13.016,0-23.563,10.547-23.563,23.563 c0,0.984,0.063,1.953,0.188,2.906c-3.719-1.203-3.281-1.844-7.406-1.844c-16.484,0-30.531,10.406-35.938,25 c-6.047-2.516-12.672-3.906-19.625-3.906c-25.156,0-46.063,18.219-50.234,42.188H429.516z&quot;&gt;&lt;/path&gt;
+          &lt;/g&gt;
+        &lt;/g&gt;
+    &lt;/svg&gt;
+    &lt;span&gt;aim for the stars!&lt;/span&gt;
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by Yatsu68 - Tags: button */
+button {
+  all: unset;
+  background-color: #1b2164;
+  color: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow: hidden;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+
+button span {
+  letter-spacing: 1.2px;
+  padding-left: 0.8rem;
+  padding-right: 0.6rem;
+  font-weight: 600;
+}
+
+button:hover {
+  background: linear-gradient(-45deg, #1b2164, #6a33a8, #1b2164, #2ba6f5);
+  background-size: 400% 400%;
+  -webkit-transform: scale(1.01);
+  -ms-transform: scale(1.01);
+  transform: scale(1.01);
+  -webkit-animation: scaling-and-gradient 10s ease infinite;
+  animation: scaling-and-gradient 10s ease infinite;
+}
+
+button svg {
+  text-shadow: 0px 7px rgba(81,67,21,0.8), 
+	  -3px 0px 7px rgba(81,67,21,0.8), 
+	  0px 4px 7px rgba(81,67,21,0.8);
+  -webkit-animation: slide-in 1.6s ease-out both;
+  animation: slide-in 1.6s ease-out both;
+}
+
+button:active svg {
+  -webkit-animation: slide-out 0.4s ease-in forwards;
+  animation: slide-out 0.4s ease-in forwards;
+}
+
+@-webkit-keyframes slide-out {
+  0% {
+    -webkit-transform: translateY(0) translateX(0) rotate(-35);
+    transform: translateY(0) translateX(0) rotate(-35);
+    opacity: 1;
+  }
+
+  100% {
+    -webkit-transform: translateY(-300px) translateX(-300px);
+    transform: translateY(-300px) translateX(-300px);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out {
+  0% {
+    -webkit-transform: translateY(0) translateX(0) rotate(-35);
+    transform: translateY(0) translateX(0) rotate(-35);
+    opacity: 1;
+  }
+
+  100% {
+    -webkit-transform: translateY(-300px) translateX(-300px);
+    transform: translateY(-300px) translateX(-300px);
+    opacity: 0;
+  }
+}
+
+@-webkit-keyframes slide-in {
+  0% {
+    -webkit-transform: translateY(300px) translateX(300px);
+    transform: translateY(300px) translateX(300px);
+    opacity: 0;
+  }
+
+  100% {
+    -webkit-transform: translateY(0) translateX(0) rotate(-35);
+    transform: translateY(0) translateX(0) rotate(-35);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in {
+  0% {
+    -webkit-transform: translateY(300px) translateX(300px);
+    transform: translateY(300px) translateX(300px);
+    opacity: 0;
+  }
+
+  100% {
+    -webkit-transform: translateY(0) translateX(0) rotate(-35);
+    transform: translateY(0) translateX(0) rotate(-35);
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes scaling-and-gradient {
+  0% {
+    background-position: 0% 50%;
+    scale: 1;
+  }
+
+  25% {
+    scale: 1.04;
+  }
+
+  50% {
+    background-position: 100% 50%;
+    scale: 1.06;
+  }
+
+  50% {
+    scale: 1.04;
+  }
+
+  100% {
+    background-position: 0% 50%;
+    scale: 1;
+  }
+}
+
+@keyframes scaling-and-gradient {
+  0% {
+    background-position: 0% 50%;
+    scale: 1;
+  }
+
+  25% {
+    scale: 1.04;
+  }
+
+  50% {
+    background-position: 100% 50%;
+    scale: 1.06;
+  }
+
+  50% {
+    scale: 1.04;
+  }
+
+  100% {
+    background-position: 0% 50%;
+    scale: 1;
+  }
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Ancient Mule 42">Ancient Mule 42</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> boryanakrasteva</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/boryanakrasteva/ancient-mule-42" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/boryanakrasteva_ancient-mule-42/preview"
+                                            title="Preview: Ancient Mule 42"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Ancient Mule 42"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/boryanakrasteva_ancient-mule-42.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-boryanakrasteva_ancient-mule-42"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-boryanakrasteva_ancient-mule-42" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-boryanakrasteva_ancient-mule-42" dir="ltr" lang="en"><code>&lt;button class=&quot;mouse&quot;&gt;
+  &lt;div class=&quot;scroll&quot;&gt;&lt;/div&gt;
+
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by boryanakrasteva - Tags: button */
+.mouse {
+  width: 25px;
+  height: 40px;
+  border: 1px solid rgb(196, 196, 196);
+  background-color: transparent;
+  border-radius: 13px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.scroll {
+  width: 3px;
+  height: 10px;
+  background-color: rgb(196, 196, 196);
+  border-radius: 2px;
+  position: absolute;
+  bottom: 9px;
+  animation: move_918 1.5s linear infinite;
+}
+
+@keyframes move_918 {
+  0% {
+    bottom: 9px;
+  }
+
+  50% {
+    bottom: 5px;
+  }
+
+  100% {
+    bottom: 9px;
+  }
+}
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Ancient Octopus 81">Ancient Octopus 81</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> mrtqzbek11</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/mrtqzbek11/ancient-octopus-81" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/mrtqzbek11_ancient-octopus-81/preview"
+                                            title="Preview: Ancient Octopus 81"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Ancient Octopus 81"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/mrtqzbek11_ancient-octopus-81.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-mrtqzbek11_ancient-octopus-81"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-mrtqzbek11_ancient-octopus-81" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-mrtqzbek11_ancient-octopus-81" dir="ltr" lang="en"><code>&lt;button class=&quot;arc-btn-retro&quot;&gt;
+  Submit
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by mrtqzbek11 - Tags: button */
+button {
+  width: 136px;
+  height: 46px;
+  background-color: #19fb9b;
+  border: 1px solid black;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 17px;
+  transition: .4s;
+}
+
+button:hover {
+  box-shadow: 5px 6px 0px rgb(0, 0, 0);
+}
+
+
+/*Check it out in light theme :) &lt;3 */
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                                    <article class="ui-card grid min-w-0 content-start overflow-hidden p-0">
+                                <div class="grid min-w-0 gap-3 p-4">
+                                    <div class="flex min-w-0 items-start justify-between gap-3">
+                                        <div class="min-w-0">
+                                            <h3 class="m-0 truncate text-small font-semibold" title="Ancient Starfish 5">Ancient Starfish 5</h3>
+                                            <p class="mb-0 mt-1 text-caption text-ink-muted"><span data-i18n="buttonBy">By</span> r7chardgh</p>
+                                        </div>
+                                        <a class="shrink-0 text-caption text-ink-muted underline underline-offset-2" href="https://uiverse.io/r7chardgh/ancient-starfish-5" target="_blank" rel="noopener noreferrer" data-i18n="buttonSource">Source</a>
+                                    </div>
+                                    <div class="overflow-hidden rounded-control border border-line bg-surface-muted">
+                                        <iframe
+                                            class="block h-44 w-full border-0"
+                                            src="http://127.0.0.1:8088/buttons/r7chardgh_ancient-starfish-5/preview"
+                                            title="Preview: Ancient Starfish 5"
+                                            data-i18n-title="buttonPreviewTitle"
+                                            data-i18n-title-value="Ancient Starfish 5"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            sandbox="allow-same-origin"
+                                        ></iframe>
+                                    </div>
+                                                                            <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0" aria-label="Tags" data-i18n-aria="buttonTagsList">
+                                                                                            <li><span class="ui-badge">3d</span></li>
+                                                                                            <li><span class="ui-badge">button</span></li>
+                                                                                            <li><span class="ui-badge">nuclear-button</span></li>
+                                                                                    </ul>
+                                                                        <p class="m-0 text-caption text-ink-subtle"><span data-i18n="buttonLicenseLabel">Licensed under MIT</span> · <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/Buttons/r7chardgh_ancient-starfish-5.html" target="_blank" rel="noopener noreferrer" data-i18n="buttonCreatorSource">View creator source</a></p>
+                                    <details class="border-t border-line pt-3">
+                                        <summary class="cursor-pointer text-small font-medium" data-i18n="buttonViewCode">View and copy code</summary>
+                                        <div class="mt-3 flex flex-wrap items-center gap-2">
+                                            <button
+                                                class="ui-button ui-button--secondary ui-button--sm"
+                                                type="button"
+                                                data-copy-target="uiverse-code-r7chardgh_ancient-starfish-5"
+                                                data-i18n="buttonCopyCode"
+                                            >Copy code</button>
+                                            <span class="sr-only" data-copy-feedback-for="uiverse-code-r7chardgh_ancient-starfish-5" aria-live="polite"></span>
+                                        </div>
+                                        <pre class="code-sample mt-3 max-h-80 overflow-auto" id="uiverse-code-r7chardgh_ancient-starfish-5" dir="ltr" lang="en"><code>&lt;button class=&quot;button&quot;&gt;
+  &lt;span class=&quot;base&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;red&quot;&gt;&lt;/span&gt;
+&lt;/button&gt;
+&lt;style&gt;
+/* From Uiverse.io by r7chardgh - Tags: 3d, button, nuclear-button */
+.button {
+  display: flex;
+  position: relative;
+  background: none;
+  border: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(45deg)rotateZ(45deg);
+  cursor: pointer;
+}
+
+.button &gt; .red {
+  position: absolute;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  background-color: rgb(255, 49, 49);
+  transform: translate(-50%,-50%);
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.red::before {
+  content: &quot;&quot;;
+  position: absolute;
+  width: 100%;
+  height: 1em;
+  left: 0;
+  background-color: rgb(255, 49, 49);
+  transform: rotateZ(-45deg) translateY(-.5em);
+  transition: height 150ms, transform 150ms;
+}
+
+.red::after {
+  content: &quot;&quot;;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background-color: rgb(255, 49, 49);
+  transform: rotateZ(-45deg) translateY(-1em);
+  transition: transform 150ms;
+  border: 1px solid rgb(255, 196, 196);
+}
+
+.button &gt; .base {
+  position: relative;
+  width: 3em;
+  height: 3em;
+  background-color: rgb(245, 216, 90);
+  transform-style: preserve-3d;
+  border-bottom: 1px solid rgb(255, 255, 255);
+  border-right: 1px solid rgb(255, 255, 255);
+}
+
+.base::before {
+  content: &quot;&quot;;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-color: rgb(245, 216, 90);
+  transform-origin: bottom;
+  transform: rotateX(90deg);
+  border-right: 1px solid #fff;
+}
+
+.base::after {
+  content: &quot;&quot;;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-color: rgb(245, 216, 90);
+  transform-origin: right;
+  transform: rotateY(-90deg);
+  border-left: 1px solid #fff;
+}
+
+.button:active&gt;.red::before {
+  transform: rotateZ(-45deg) translateY(0);
+  height: 0;
+}
+
+.button:active&gt;.red::after {
+  transform: rotateZ(-45deg) translateY(0);
+}
+
+
+&lt;/style&gt;
+</code></pre>
+                                    </details>
+                                </div>
+                            </article>
+                                            </div>
+
+                                            <nav class="flex flex-wrap items-center justify-center gap-2 pt-3" aria-label="Button catalog pages" data-i18n-aria="buttonPageNavigation">
+                                                                                        <a
+                                    class="ui-page-button inline-grid place-items-center"
+                                    href="http://127.0.0.1:8088/buttons?page=1"
+                                     aria-current="page"                                 ><span data-i18n-number="1">1</span></a>
+                                                            <a
+                                    class="ui-page-button inline-grid place-items-center"
+                                    href="http://127.0.0.1:8088/buttons?page=2"
+                                                                    ><span data-i18n-number="2">2</span></a>
+                                                            <a
+                                    class="ui-page-button inline-grid place-items-center"
+                                    href="http://127.0.0.1:8088/buttons?page=3"
+                                                                    ><span data-i18n-number="3">3</span></a>
+                                                                                        <a class="ui-button ui-button--secondary ui-button--sm" href="http://127.0.0.1:8088/buttons?page=2" rel="next" data-i18n="buttonNext">Next</a>
+                                                    </nav>
+                                                </section>
+
+            <footer class="border-t border-line pt-5 text-small text-ink-muted">
+                <p class="m-0"><span data-i18n="buttonAttributionNotice">Button designs belong to their community creators.</span> <a class="underline underline-offset-2" href="https://github.com/uiverse-io/galaxy/blob/adbd2adde0a299a3956ea288fb444ec01891ca41/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="buttonReadLicense">Read the MIT license</a> · <a class="underline underline-offset-2" href="https://uiverse.io/buttons" target="_blank" rel="noopener noreferrer" data-i18n="buttonVisitUiverse">Uiverse</a>.</p>
+            </footer>
+        </main>
+    </body>
+</html>

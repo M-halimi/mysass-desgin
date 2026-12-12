@@ -3,8 +3,9 @@
 ## Product and approved scope
 
 - FORMIQ is a design intelligence, design system, compliance, and AI design engineering SaaS. It is not a website builder or a multi-vendor marketplace.
-- Preserve the original Phase 0-12 roadmap. Do not reorder, remove, expand, or replace approved scope without explicit user approval.
-- Treat ROADMAP.md and TASKS.md as the work boundary. Implement only phases explicitly approved by the user. Phase 1 is approved; Phase 2 is not.
+- Preserve the original Phase 0-12 roadmap and numbering. Do not reorder, remove, or replace its outcomes.
+- Treat ROADMAP.md and TASKS.md as the work boundary. The user explicitly authorized the additional independent modules recorded in ADR-0004 on 2026-12-08: remaining Phase 2 foundation/localization; Phase 3 identity and workspaces; Phase 4 project registration only (no audits/scans); Phase 5 data-backed reports; Phase 6 Component Lab, Design System Studio, and deterministic exports; Phase 7 curated marketplace and admin; Phase 8 local compliance; Phase 10 provider-independent billing foundation; and Phase 12 verification/deployment preparation. This authorization does not approve live scanning/provider work, Phase 9 AI-provider calls, Phase 11 live monitoring, paid services, live payment processing, production database changes, or production deployment.
+- Keep Phase 1 tasks 1.3-1.8 blocked until the independent egress/security requirements are met. On 2026-12-08, the user separately authorized a public, read-only snapshot of the complete Uiverse Buttons catalog as Phase 6 task 6.5. This does not authorize request-time scraping, automatic/live catalog sync, other Uiverse categories, or production deployment.
 - Before each approved phase, inspect the current repository, state the implementation plan, risks, and affected files. After it, report completed and incomplete work.
 - Never claim an API, scan, audit, payment, screenshot, measurement, export, or integration is operational unless it has been implemented and verified.
 - At each session start, read AGENTS.md and PROJECT_STATUS.md, inspect Git status/branch, current tasks, and relevant ADRs. At session end, update status and write a handover.
